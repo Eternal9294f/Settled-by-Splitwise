@@ -391,9 +391,10 @@ export default function SettledByApp() {
               Close shared trip &amp; group bills within 7 days.
             </h2>
             <p className="text-base text-slate-800 font-medium leading-relaxed">
-              86% of Indian users settle via Direct UPI outside Splitwise, but
-              balances stay open &gt;7 days because 64% doubt messy math and 36%
-              feel awkward chasing friends.
+              Most friends pay via UPI outside Splitwise, but balances still
+              drag on because people want to verify the math (64%) and feel
+              awkward chasing money (36%). SettledBy turns messy trip notes into
+              verified math and a neutral, copyable summary.
             </p>
           </div>
 
