@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5. Verified Settlement Brief</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'splitwise-teal': '#1CC29F',
+        'splitwise-teal-text': '#00856C',
+        'splitwise-orange': '#FF652F',
+        'splitwise-orange-text': '#D1460F',
+        'splitwise-purple': '#7C5DFA',
+        'splitwise-purple-text': '#613EDE',
+        'purple-tint': '#F5F3FF',
+        'purple-border': '#DDD6FE',
+        'teal-tint': '#ECFDF5',
+        'teal-border': '#A7F3D0',
+        'amber-tint': '#FFFBEB',
+        'amber-border': '#FDE68A',
+        'amber-text': '#92400E',
+        'surface-card': '#F6F7F9',
+        'divider': '#E5E7EB',
+        'on-surface-muted': '#6B7280',
+        'on-surface-subtle': '#9CA3AF',
+        'light-primary': '#00856C',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#613EDE',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111827',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- iOS Status Bar -->
+    <div class="flex items-center justify-between px-gutter-lg pt-3 pb-1 text-light-on-surface">
+      <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">9:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-base" aria-hidden="true">wifi</span>
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="grid grid-cols-3 items-center px-gutter-md py-3 border-b border-divider">
+      <div class="justify-self-start">
+        <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface hover:opacity-75 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back_ios_new</span>
+          <span data-design-text-token="label-lg">Back</span>
+        </button>
+      </div>
+      <div class="justify-self-center">
+        <h1 class="font-title text-title-md text-light-on-surface whitespace-nowrap" data-design-text-token="title-md">Settlement Brief</h1>
+      </div>
+      <div class="justify-self-end">
+        <button type="button" class="font-label text-label-lg text-splitwise-teal-text hover:opacity-80 transition-opacity duration-state-change">
+          <span data-design-text-token="label-lg">Done</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Brief Content -->
+    <main class="flex-1 flex flex-col px-gutter-md py-gutter-md gap-gutter-md">
+
+      <!-- Card 1: Who Owes Whom (Netted) -->
+      <section class="rounded-md border border-divider bg-light-surface p-gutter-md flex flex-col gap-gutter-sm shadow-sm" aria-label="Who Owes Whom">
+        <div class="flex items-center justify-between gap-2 pb-1">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Who Owes Whom (Netted)</h2>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-tint border border-teal-border text-light-on-surface font-label text-label-md shrink-0">
+            <span class="material-symbols-outlined text-sm text-splitwise-teal-text" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-md">Verified</span>
+          </span>
+        </div>
+
+        <ul data-component-id="list-single" data-component-type="list" data-component-variant="single-line" class="divide-y divide-divider">
+          <li class="py-3 flex items-center justify-between gap-4">
+            <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Rahul → You</span>
+            <span class="font-headline text-headline-md text-splitwise-teal-text tabular-nums text-right shrink-0" data-design-text-token="headline-md">₹1,250</span>
+          </li>
+          <li class="py-3 flex items-center justify-between gap-4">
+            <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Priya → Sam</span>
+            <span class="font-headline text-headline-md text-light-on-surface tabular-nums text-right shrink-0" data-design-text-token="headline-md">₹950</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Card 2: Expandable Itemized Math Accordion -->
+      <section class="rounded-md border border-divider bg-light-surface overflow-hidden shadow-sm" aria-label="Itemized Math">
+        <button id="math-accordion-btn" type="button" aria-expanded="true" aria-controls="math-accordion-panel" class="w-full p-gutter-md flex items-center justify-between gap-3 text-left hover:bg-surface-card transition-colors duration-state-change">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h2 class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">Why You Are Owed ₹1,250</h2>
+            <span class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Itemized math • exact per-person share</span>
+          </div>
+          <span id="math-chevron" class="material-symbols-outlined text-xl text-on-surface-muted shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_less</span>
+        </button>
+
+        <div id="math-accordion-panel" class="px-gutter-md pb-gutter-md border-t border-divider pt-3 flex flex-col gap-2.5 tabular-nums">
+          <div class="flex items-center justify-between gap-4 text-body-sm">
+            <span class="text-on-surface-muted" data-design-text-token="body-sm">Airport Cab (₹2,400 ÷ 4)</span>
+            <span class="text-light-on-surface font-label text-label-md text-right shrink-0" data-design-text-token="label-md">₹600</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 text-body-sm">
+            <span class="text-on-surface-muted" data-design-text-token="body-sm">Dinner Food (₹2,000 ÷ 4)</span>
+            <span class="text-light-on-surface font-label text-label-md text-right shrink-0" data-design-text-token="label-md">₹500</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 text-body-sm">
+            <span class="text-on-surface-muted" data-design-text-token="body-sm">Bar Portion (₹1,200 ÷ 3, excl. Amit)</span>
+            <span class="text-light-on-surface font-label text-label-md text-right shrink-0" data-design-text-token="label-md">₹400</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 text-body-sm">
+            <span class="text-on-surface-muted" data-design-text-token="body-sm">Airbnb Stay (₹6,000 ÷ 4)</span>
+            <span class="text-light-on-surface font-label text-label-md text-right shrink-0" data-design-text-token="label-md">₹1,500</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 text-body-sm border-t border-divider pt-2.5 mt-0.5">
+            <span class="text-splitwise-purple-text font-label text-label-md" data-design-text-token="label-md">Priya GPay Deduction</span>
+            <span class="text-splitwise-purple-text font-label text-label-md text-right shrink-0" data-design-text-token="label-md">-₹500</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: Neutral Group Summary -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Neutral Group Summary">
+        <div class="flex items-center justify-between px-0.5">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Neutral Group Summary</h2>
+          <span class="text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Ready to paste</span>
+        </div>
+        <div class="rounded-md border border-divider bg-surface-card p-gutter-md flex flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">
+              Goa Trip: Final Split Summary
+            </p>
+            <p class="text-body-sm text-on-surface-muted text-pretty tabular-nums" data-design-text-token="body-sm">
+              Includes Priya&#39;s ₹500 GPay &amp; Amit&#39;s bar exclusion
+            </p>
+          </div>
+
+          <ul class="border-y border-divider py-2.5 flex flex-col gap-2 tabular-nums">
+            <li class="flex items-center justify-between gap-4">
+              <span class="text-body-md text-light-on-surface" data-design-text-token="body-md">Rahul → You</span>
+              <span class="font-label text-label-lg text-light-on-surface text-right shrink-0" data-design-text-token="label-lg">₹1,250</span>
+            </li>
+            <li class="flex items-center justify-between gap-4">
+              <span class="text-body-md text-light-on-surface" data-design-text-token="body-md">Priya → Sam</span>
+              <span class="font-label text-label-lg text-light-on-surface text-right shrink-0" data-design-text-token="label-lg">₹950</span>
+            </li>
+          </ul>
+
+          <div class="flex items-center justify-between gap-4 tabular-nums">
+            <span class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">All 3 bills verified</span>
+            <span class="font-label text-label-md text-light-on-surface text-right shrink-0" data-design-text-token="label-md">₹11,600 total</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Sticky Copy Brief Button -->
+    <div class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface border-t border-divider px-gutter-md py-3">
+      <button id="copy-brief-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">content_copy</span>
+        <span id="copy-brief-label" data-design-text-token="label-lg">Copy Brief</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var accBtn = document.getElementById('math-accordion-btn');
+      var panel = document.getElementById('math-accordion-panel');
+      var chevron = document.getElementById('math-chevron');
+      if (accBtn && panel && chevron) {
+        accBtn.addEventListener('click', function () {
+          var expanded = accBtn.getAttribute('aria-expanded') === 'true';
+          accBtn.setAttribute('aria-expanded', String(!expanded));
+          panel.hidden = expanded;
+          chevron.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      }
+
+      var copyBtn = document.getElementById('copy-brief-btn');
+      var copyLabel = document.getElementById('copy-brief-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          copyLabel.textContent = 'Copied to Clipboard';
+          setTimeout(function () {
+            copyLabel.textContent = 'Copy Brief';
+          }, 2000);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

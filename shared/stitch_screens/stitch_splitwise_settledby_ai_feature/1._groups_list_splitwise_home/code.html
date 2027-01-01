@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Groups List - Splitwise</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'splitwise-teal': '#1CC29F',
+        'splitwise-teal-text': '#00856C',
+        'splitwise-orange': '#FF652F',
+        'splitwise-orange-text': '#D1460F',
+        'splitwise-purple': '#7C5DFA',
+        'splitwise-purple-text': '#613EDE',
+        'purple-tint': '#F5F3FF',
+        'purple-border': '#DDD6FE',
+        'teal-tint': '#ECFDF5',
+        'teal-border': '#A7F3D0',
+        'amber-tint': '#FFFBEB',
+        'amber-border': '#FDE68A',
+        'amber-text': '#92400E',
+        'surface-card': '#F6F7F9',
+        'divider': '#E5E7EB',
+        'on-surface-muted': '#6B7280',
+        'on-surface-subtle': '#9CA3AF',
+        'light-primary': '#00856C',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#613EDE',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111827',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col relative pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- iOS Status Bar -->
+    <div class="flex items-center justify-between px-gutter-lg pt-3 pb-1 text-light-on-surface">
+      <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">9:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-base" aria-hidden="true">wifi</span>
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between px-gutter-md py-2.5">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search groups" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">search</span>
+      </button>
+      <button type="button" class="font-label text-label-lg text-splitwise-teal-text hover:opacity-80 transition-opacity duration-state-change">
+        <span data-design-text-token="label-lg">Create group</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col px-gutter-md gap-gutter-md">
+      <!-- Overall Summary Header -->
+      <section class="flex items-center justify-between pt-1 pb-2">
+        <h1 class="font-headline text-headline-md text-light-on-surface">
+          <span data-design-text-token="headline-md">Overall, you are owed </span><span class="text-splitwise-teal-text tabular-nums" data-design-text-token="headline-md">₹2,450</span>
+        </h1>
+        <button type="button" aria-label="Filter groups" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-muted hover:bg-surface-card">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">tune</span>
+        </button>
+      </section>
+
+      <!-- Groups List -->
+      <section aria-label="Your groups">
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="flex flex-col divide-y divide-divider">
+          <!-- Row 1: Goa Trip -->
+          <li class="py-3.5 flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="images/image_1.png" alt="Goa Trip beach sunset" class="w-12 h-12 rounded-md object-cover shrink-0 border border-divider">
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Goa Trip</span>
+                <span class="text-body-sm text-splitwise-teal-text tabular-nums" data-design-text-token="body-sm">Rahul owes you ₹1,650 • Open 9 days</span>
+              </div>
+            </div>
+            <button type="button" class="shrink-0 px-3 py-1.5 rounded border border-divider bg-light-surface text-light-on-surface font-label text-label-md hover:bg-surface-card transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Settle up</span>
+            </button>
+          </li>
+
+          <!-- Row 2: Weekend Lonavala -->
+          <li class="py-3.5 flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="images/image_2.png" alt="Weekend Lonavala misty hills" class="w-12 h-12 rounded-md object-cover shrink-0 border border-divider">
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Weekend Lonavala</span>
+                <span class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Settled up</span>
+              </div>
+            </div>
+          </li>
+
+          <!-- Row 3: Flat 402 -->
+          <li class="py-3.5 flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="images/image_3.png" alt="Flat 402 living room" class="w-12 h-12 rounded-md object-cover shrink-0 border border-divider">
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Flat 402</span>
+                <span class="text-body-sm text-splitwise-orange-text tabular-nums" data-design-text-token="body-sm">You owe Priya ₹800</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Start a new group button -->
+      <div class="flex justify-center pt-2">
+        <button data-component-id="button-outline" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-splitwise-teal text-splitwise-teal-text bg-light-surface font-label text-label-lg hover:bg-teal-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">group_add</span>
+          <span data-design-text-token="label-lg">Start a new group</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Floating Add Expense Pill -->
+    <div class="fixed bottom-16 right-gutter-md z-30 max-w-md">
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-gutter-md py-3 rounded-full bg-light-primary text-light-on-primary shadow-lg font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-lg">Add expense</span>
+      </button>
+    </div>
+
+    <!-- Persistent 4-Tab Bottom Navigation Bar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto border-t border-divider bg-light-surface">
+      <div role="tablist" class="grid grid-cols-4 pb-1">
+        <button role="tab" aria-selected="false" type="button" class="flex flex-col items-center justify-center py-2 gap-0.5 text-on-surface-muted border-t-2 border-transparent">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">person</span>
+          <span class="text-label-sm" data-design-text-token="label-sm">Friends</span>
+        </button>
+        <button role="tab" aria-selected="true" type="button" class="flex flex-col items-center justify-center py-2 gap-0.5 text-splitwise-teal-text border-t-2 border-splitwise-teal">
+          <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+          <span class="text-label-sm" data-design-text-token="label-sm">Groups</span>
+        </button>
+        <button role="tab" aria-selected="false" type="button" class="flex flex-col items-center justify-center py-2 gap-0.5 text-on-surface-muted border-t-2 border-transparent">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">insights</span>
+          <span class="text-label-sm" data-design-text-token="label-sm">Activity</span>
+        </button>
+        <button role="tab" aria-selected="false" type="button" class="flex flex-col items-center justify-center py-2 gap-0.5 text-on-surface-muted border-t-2 border-transparent">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">account_circle</span>
+          <span class="text-label-sm" data-design-text-token="label-sm">Account</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

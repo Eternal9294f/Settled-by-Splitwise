@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Ambiguity &amp; Item Review</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'splitwise-teal': '#1CC29F',
+        'splitwise-teal-text': '#00856C',
+        'splitwise-orange': '#FF652F',
+        'splitwise-orange-text': '#D1460F',
+        'splitwise-purple': '#7C5DFA',
+        'splitwise-purple-text': '#613EDE',
+        'purple-tint': '#F5F3FF',
+        'purple-border': '#DDD6FE',
+        'teal-tint': '#ECFDF5',
+        'teal-border': '#A7F3D0',
+        'amber-tint': '#FFFBEB',
+        'amber-border': '#FDE68A',
+        'amber-text': '#92400E',
+        'surface-card': '#F6F7F9',
+        'divider': '#E5E7EB',
+        'on-surface-muted': '#6B7280',
+        'on-surface-subtle': '#9CA3AF',
+        'light-primary': '#00856C',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#613EDE',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111827',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- iOS Status Bar -->
+    <div class="flex items-center justify-between px-gutter-lg pt-3 pb-1 text-light-on-surface">
+      <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">9:41</span>
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-base" aria-hidden="true">wifi</span>
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="grid grid-cols-3 items-center px-gutter-md py-3 border-b border-divider">
+      <div class="justify-self-start">
+        <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface hover:opacity-75 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back_ios_new</span>
+          <span data-design-text-token="label-lg">Back</span>
+        </button>
+      </div>
+      <div class="justify-self-center">
+        <h1 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Review Split</h1>
+      </div>
+      <div class="justify-self-end">
+        <button type="button" class="font-label text-label-lg text-splitwise-purple-text hover:opacity-80 transition-opacity duration-state-change">
+          <span data-design-text-token="label-lg">Confirm</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Review Sections -->
+    <main class="flex-1 flex flex-col px-gutter-md py-gutter-md gap-gutter-lg">
+
+      <!-- Section 1: Ambiguities Found (2) -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Ambiguities Found">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Ambiguities Found (2)</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-purple-tint text-splitwise-purple-text font-label text-label-md" data-design-text-token="label-md">Needs input</span>
+        </div>
+
+        <!-- Ambiguity Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-amber-border bg-amber-tint p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-lg text-amber-text shrink-0 mt-0.5" aria-hidden="true">help</span>
+            <p class="font-title text-title-sm text-amber-text text-pretty tabular-nums" data-design-text-token="title-sm">
+              Priya sent ₹500 on GPay: deduct from her total share?
+            </p>
+          </header>
+          <footer class="flex items-center gap-gutter-sm pl-6" data-toggle-group>
+            <button type="button" aria-pressed="true" class="px-3.5 py-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Yes, deduct</span>
+            </button>
+            <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full border border-divider bg-light-surface text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Ignore</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Ambiguity Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-amber-border bg-amber-tint p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-lg text-amber-text shrink-0 mt-0.5" aria-hidden="true">help</span>
+            <p class="font-title text-title-sm text-amber-text text-pretty tabular-nums" data-design-text-token="title-sm">
+              Amit didn&#39;t drink: exclude Amit from ₹1,200 bar portion?
+            </p>
+          </header>
+          <footer class="flex items-center gap-gutter-sm pl-6" data-toggle-group>
+            <button type="button" aria-pressed="true" class="px-3.5 py-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Exclude Amit</span>
+            </button>
+            <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full border border-divider bg-light-surface text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Split equally</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Section 2: Parsed Expenses (3) -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Parsed Expenses">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Parsed Expenses (3)</h2>
+          <span class="font-label text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">₹11,600 total</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Expense 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded-md border border-divider bg-light-surface p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded border border-divider bg-surface-card flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-on-surface-muted text-lg" aria-hidden="true">local_taxi</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Airport Cab</h3>
+                <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Paid by Rahul, 4 people</p>
+              </div>
+            </div>
+            <span class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="label-lg">₹2,400</span>
+          </article>
+
+          <!-- Expense 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded-md border border-divider bg-light-surface p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded border border-divider bg-surface-card flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-on-surface-muted text-lg" aria-hidden="true">restaurant</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Beach Shack Dinner</h3>
+                <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Paid by You, 4 people</p>
+              </div>
+            </div>
+            <span class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="label-lg">₹3,200</span>
+          </article>
+
+          <!-- Expense 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded-md border border-divider bg-light-surface p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded border border-divider bg-surface-card flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-on-surface-muted text-lg" aria-hidden="true">hotel</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Airbnb Stay</h3>
+                <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Paid by Sam, 4 people</p>
+              </div>
+            </div>
+            <span class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="label-lg">₹6,000</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Sticky Confirm Button -->
+    <div class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface border-t border-divider px-gutter-md py-3">
+      <button type="button" class="w-full py-3.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+        <span data-design-text-token="label-lg">Confirm</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var groups = document.querySelectorAll('[data-toggle-group]');
+      groups.forEach(function (group) {
+        var btns = group.querySelectorAll('button');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            btns.forEach(function (b) {
+              b.setAttribute('aria-pressed', 'false');
+              b.className = 'px-3.5 py-1.5 rounded-full border border-divider bg-light-surface text-light-on-surface font-label text-label-md transition-colors duration-state-change';
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            btn.className = 'px-3.5 py-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md transition-colors duration-state-change';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
