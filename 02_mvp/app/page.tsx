@@ -8,6 +8,8 @@ import {
 } from "@/lib/types";
 import { computeSettlementBrief } from "@/lib/settlement";
 
+type TabId = "Friends" | "Groups" | "Activity" | "Account";
+
 interface GroupExpense {
   id: string;
   day: string;
@@ -133,7 +135,8 @@ Priya already sent 500 on GPay to me.`;
 export default function SettledByApp() {
   const [groups, setGroups] = useState<Group[]>(INITIAL_GROUPS);
   const [activeGroupId, setActiveGroupId] = useState<string>("goa-trip");
-  const [screen, setScreen] = useState<ScreenId | "settledby_hub">("groups_list");
+  const [activeTab, setActiveTab] = useState<TabId>("Groups");
+  const [screen, setScreen] = useState<ScreenId>("groups_list");
 
   // Create Group Modal
   const [showCreateGroup, setShowCreateGroup] = useState(false);
@@ -149,8 +152,8 @@ export default function SettledByApp() {
   const [expAmount, setExpAmount] = useState("");
   const [expPaidBy, setExpPaidBy] = useState("You");
 
-  // SettledBy AI & Brief History
-  const [rawText, setRawText] = useState("");
+  // Per-group SettledBy drafts & history
+  const [draftsByGroup, setDraftsByGroup] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [llmData, setLlmData] = useState<SettledByLLMResponse | null>(null);
@@ -160,6 +163,11 @@ export default function SettledByApp() {
   const [copied, setCopied] = useState(false);
 
   const activeGroup = groups.find((g) => g.id === activeGroupId) || groups[0];
+  const rawText = draftsByGroup[activeGroup.id] || "";
+
+  function setRawText(val: string) {
+    setDraftsByGroup((prev) => ({ ...prev, [activeGroup.id]: val }));
+  }
 
   function addMemberChip() {
     const cleaned = memberInput.replace(/,/g, "").trim();
@@ -194,6 +202,7 @@ export default function SettledByApp() {
     setNewGroupName("");
     setCustomCategory("");
     setShowCreateGroup(false);
+    setActiveTab("Groups");
     setScreen("group_detail");
   }
 
@@ -236,7 +245,7 @@ export default function SettledByApp() {
 
   async function handleGenerate() {
     if (!rawText.trim()) {
-      setError("Please paste trip notes or tap 'Load Sample Trip'.");
+      setError("Please paste trip notes or tap 'Load Sample Goa Trip'.");
       return;
     }
     setLoading(true);
@@ -299,31 +308,26 @@ export default function SettledByApp() {
     }
   }
 
+  function handleSelectTab(tab: TabId) {
+    setActiveTab(tab);
+    if (tab === "Groups") setScreen("groups_list");
+  }
+
   return (
-    <div className="min-h-screen bg-[#E2E8F0] flex flex-col items-center justify-center p-0 sm:py-8 sm:px-4 font-sans text-[#111827]">
-      {/* Desktop Context Header */}
-      <div className="hidden sm:flex flex-col items-center text-center max-w-[460px] mb-5">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#7C5DFA]/30 shadow-sm mb-2">
-          <SparkleIcon className="w-4 h-4 text-[#7C5DFA]" />
-          <span className="text-sm font-bold text-gray-900">SettledBy</span>
-          <span className="text-xs font-semibold text-[#7C5DFA]">
-            Mobile Prototype
-          </span>
-        </div>
-        <p className="text-xs text-slate-700 leading-relaxed">
-          AI-native Settlement Brief for Splitwise: turns messy trip notes &amp;
-          off-app UPI payments into verified math and a neutral, copyable
-          summary.
-        </p>
+    <div className="min-h-screen bg-[#E2E8F0] flex flex-col items-center justify-center p-0 sm:py-6 sm:px-4 font-sans text-[#111827]">
+      {/* Minimalist Reset link on desktop */}
+      <div className="hidden sm:flex w-full max-w-[420px] justify-end mb-2 px-2">
         <button
           onClick={() => {
             setGroups(INITIAL_GROUPS);
             setActiveGroupId("goa-trip");
+            setActiveTab("Groups");
             setScreen("groups_list");
-            setRawText("");
+            setDraftsByGroup({});
+            setBriefHistory([]);
             setError(null);
           }}
-          className="mt-2 text-xs font-semibold text-[#7C5DFA] hover:underline"
+          className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition"
         >
           Reset Demo
         </button>
@@ -331,8 +335,148 @@ export default function SettledByApp() {
 
       {/* Realistic iPhone-Style Bezel Frame */}
       <div className="w-full max-w-[420px] min-h-screen sm:min-h-[820px] sm:max-h-[840px] bg-white sm:rounded-[44px] sm:border-[8px] sm:border-slate-900 sm:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] flex flex-col overflow-hidden relative">
+        {/* TAB: FRIENDS */}
+        {activeTab === "Friends" && (
+          <div className="flex-1 flex flex-col">
+            <div className="px-5 pt-6 pb-3 flex items-center justify-between">
+              <span className="text-lg font-bold text-gray-900">Friends</span>
+              <span className="text-[#1CC29F] font-bold text-sm">Add friends</span>
+            </div>
+            <div className="px-5 pb-4">
+              <p className="text-lg font-bold text-gray-900">
+                Overall, you are owed{" "}
+                <span className="text-[#1CC29F]">₹3,250</span>
+              </p>
+            </div>
+            <div className="flex-1 divide-y divide-gray-100 px-5 overflow-y-auto">
+              {[
+                { name: "Kabir", amount: "owes you ₹2,400", pos: true },
+                { name: "Rahul", amount: "owes you ₹1,650", pos: true },
+                { name: "Priya", amount: "you owe ₹800", pos: false },
+                { name: "Sam", amount: "settled up", pos: true },
+              ].map((f) => (
+                <div key={f.name} className="py-4 flex items-center justify-between">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-sm">
+                      {f.name[0]}
+                    </div>
+                    <span className="font-semibold text-base text-gray-900">
+                      {f.name}
+                    </span>
+                  </div>
+                  <span
+                    className={`text-sm font-bold ${
+                      f.amount === "settled up"
+                        ? "text-gray-400"
+                        : f.pos
+                        ? "text-[#1CC29F]"
+                        : "text-[#FF652F]"
+                    }`}
+                  >
+                    {f.amount}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <BottomNav active={activeTab} onSelect={handleSelectTab} />
+          </div>
+        )}
+
+        {/* TAB: ACTIVITY */}
+        {activeTab === "Activity" && (
+          <div className="flex-1 flex flex-col">
+            <div className="px-5 pt-6 pb-4 border-b border-gray-100">
+              <h1 className="text-lg font-bold text-gray-900">Recent activity</h1>
+            </div>
+            <div className="flex-1 divide-y divide-gray-100 px-5 overflow-y-auto">
+              {briefHistory.map((b, i) => (
+                <button
+                  key={i}
+                  onClick={() => {
+                    setBrief(b);
+                    setActiveTab("Groups");
+                    setScreen("settlement_brief");
+                  }}
+                  className="w-full py-4 flex items-center justify-between text-left"
+                >
+                  <div>
+                    <p className="text-sm font-bold text-gray-900">
+                      You generated a SettledBy Brief in &ldquo;{b.groupName}&rdquo;
+                    </p>
+                    <p className="text-xs text-[#7C5DFA] font-semibold mt-0.5">
+                      ₹{b.totalSpend.toLocaleString("en-IN")} verified • Tap to view
+                    </p>
+                  </div>
+                </button>
+              ))}
+              <div className="py-4">
+                <p className="text-sm font-semibold text-gray-900">
+                  Rahul added &ldquo;Airport Cab&rdquo; in &ldquo;Goa Trip&rdquo;
+                </p>
+                <p className="text-xs text-[#1CC29F] font-bold mt-0.5">
+                  You lent ₹1,600
+                </p>
+              </div>
+              <div className="py-4">
+                <p className="text-sm font-semibold text-gray-900">
+                  You added &ldquo;Beach Shack Dinner&rdquo; in &ldquo;Goa Trip&rdquo;
+                </p>
+                <p className="text-xs text-[#1CC29F] font-bold mt-0.5">
+                  You lent ₹2,400
+                </p>
+              </div>
+            </div>
+            <BottomNav active={activeTab} onSelect={handleSelectTab} />
+          </div>
+        )}
+
+        {/* TAB: ACCOUNT */}
+        {activeTab === "Account" && (
+          <div className="flex-1 flex flex-col">
+            <div className="px-5 pt-6 pb-4 border-b border-gray-100">
+              <h1 className="text-lg font-bold text-gray-900">Account</h1>
+            </div>
+            <div className="p-5 space-y-5 flex-1">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-full bg-[#1CC29F] text-white font-bold text-xl flex items-center justify-center">
+                  Y
+                </div>
+                <div>
+                  <p className="text-base font-bold text-gray-900">You</p>
+                  <p className="text-xs text-gray-500">Splitwise Member</p>
+                </div>
+              </div>
+              <div className="p-4 rounded-2xl bg-[#F5F3FF] border border-[#7C5DFA]/25">
+                <div className="flex items-center gap-2">
+                  <SparkleIcon className="w-4 h-4 text-[#7C5DFA]" />
+                  <span className="text-sm font-bold text-gray-900">
+                    SettledBy AI Enabled
+                  </span>
+                </div>
+                <p className="text-xs text-gray-600 mt-1">
+                  Private settlement briefs • Never contacts group members automatically.
+                </p>
+              </div>
+              <div className="divide-y divide-gray-100 border-t border-gray-100">
+                {["Connected Accounts", "Notifications", "Security", "Rate Splitwise"].map(
+                  (item) => (
+                    <div
+                      key={item}
+                      className="py-3.5 flex items-center justify-between text-sm font-semibold text-gray-800"
+                    >
+                      <span>{item}</span>
+                      <span className="text-gray-400">›</span>
+                    </div>
+                  )
+                )}
+              </div>
+            </div>
+            <BottomNav active={activeTab} onSelect={handleSelectTab} />
+          </div>
+        )}
+
         {/* SCREEN 1: GROUPS LIST */}
-        {screen === "groups_list" && (
+        {activeTab === "Groups" && screen === "groups_list" && (
           <div className="flex-1 flex flex-col">
             <div className="px-5 pt-5 pb-3 flex items-center justify-between">
               <svg
@@ -356,11 +500,37 @@ export default function SettledByApp() {
               </button>
             </div>
 
-            <div className="px-5 pb-4">
-              <p className="text-[17px] font-bold text-gray-900">
+            <div className="px-5 pb-3">
+              <p className="text-lg font-bold text-gray-900">
                 Overall, you are owed{" "}
                 <span className="text-[#1CC29F]">₹3,250</span>
               </p>
+            </div>
+
+            {/* SettledBy Quick-Launch Card */}
+            <div className="px-5 pb-3">
+              <button
+                onClick={() => {
+                  setError(null);
+                  setScreen("input_sheet");
+                }}
+                className="w-full p-3.5 rounded-2xl bg-[#F5F3FF] border border-[#7C5DFA]/25 flex items-center justify-between text-left hover:bg-[#EDE9FE]/70 transition"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-[#7C5DFA] text-white flex items-center justify-center shrink-0">
+                    <SparkleIcon className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-gray-900">
+                      SettledBy Brief
+                    </p>
+                    <p className="text-xs text-gray-600">
+                      Paste messy trip notes for {activeGroup.name}
+                    </p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-[#7C5DFA]">Open →</span>
+              </button>
             </div>
 
             <div className="flex-1 divide-y divide-gray-100 px-5 overflow-y-auto">
@@ -386,11 +556,11 @@ export default function SettledByApp() {
                       {grp.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-900 text-[15px]">
+                      <p className="font-bold text-gray-900 text-base">
                         {grp.name}
                       </p>
                       <p
-                        className={`text-xs font-medium mt-0.5 ${
+                        className={`text-xs font-semibold mt-0.5 ${
                           grp.positive ? "text-[#1CC29F]" : "text-[#FF652F]"
                         }`}
                       >
@@ -398,13 +568,13 @@ export default function SettledByApp() {
                       </p>
                     </div>
                   </div>
-                  <span className="px-3 py-1.5 text-xs font-semibold border border-gray-200 rounded-lg text-gray-700 bg-white">
+                  <span className="px-3 py-1.5 text-xs font-bold border border-gray-200 rounded-lg text-gray-700 bg-white">
                     Open
                   </span>
                 </button>
               ))}
 
-              <div className="pt-6 pb-8 flex justify-center">
+              <div className="pt-5 pb-8 flex justify-center">
                 <button
                   onClick={() => setShowCreateGroup(true)}
                   className="px-5 py-2.5 border border-[#1CC29F] text-[#1CC29F] rounded-lg text-sm font-bold hover:bg-[#1CC29F]/5 transition"
@@ -414,288 +584,202 @@ export default function SettledByApp() {
               </div>
             </div>
 
-            <BottomNav
-              active="Groups"
-              onSelectSettledBy={() => setScreen("settledby_hub")}
-              onSelectGroups={() => setScreen("groups_list")}
-            />
-          </div>
-        )}
-
-        {/* SETTLEDBY HUB TAB */}
-        {screen === "settledby_hub" && (
-          <div className="flex-1 flex flex-col">
-            <div className="px-5 pt-5 pb-4 border-b border-gray-100 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <SparkleIcon className="w-5 h-5 text-[#7C5DFA]" />
-                <h1 className="text-lg font-bold text-gray-900">SettledBy</h1>
-              </div>
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F5F3FF] text-[#7C5DFA]">
-                AI Briefs
-              </span>
-            </div>
-
-            <div className="p-5 flex-1 overflow-y-auto space-y-5">
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-[#7C5DFA] to-[#5B3FD9] text-white shadow-md">
-                <p className="text-sm font-bold">
-                  Turn messy trip notes into a verified split
-                </p>
-                <p className="text-xs text-purple-100 mt-1">
-                  Paste WhatsApp chats or partial UPI payments. Never contacts
-                  anyone automatically.
-                </p>
-                <button
-                  onClick={() => {
-                    setError(null);
-                    setScreen("input_sheet");
-                  }}
-                  className="mt-3 px-4 py-2 rounded-xl bg-white text-[#7C5DFA] text-xs font-bold shadow-sm"
-                >
-                  + New Brief for {activeGroup.name}
-                </button>
-              </div>
-
-              <div>
-                <h2 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">
-                  Brief History ({briefHistory.length})
-                </h2>
-                {briefHistory.length === 0 ? (
-                  <p className="text-xs text-gray-500 py-6 text-center bg-gray-50 rounded-xl border border-dashed border-gray-200">
-                    No briefs generated yet. Tap above to create your first one!
-                  </p>
-                ) : (
-                  <div className="space-y-2.5">
-                    {briefHistory.map((b, i) => (
-                      <button
-                        key={i}
-                        onClick={() => {
-                          setBrief(b);
-                          setScreen("settlement_brief");
-                        }}
-                        className="w-full p-3.5 rounded-xl border border-gray-200 bg-white text-left flex items-center justify-between hover:border-[#7C5DFA]/40 transition"
-                      >
-                        <div>
-                          <p className="text-sm font-bold text-gray-900">
-                            {b.groupName}
-                          </p>
-                          <p className="text-xs text-gray-500">
-                            ₹{b.totalSpend.toLocaleString("en-IN")} •{" "}
-                            {b.expenseCount} bills verified
-                          </p>
-                        </div>
-                        <span className="text-xs font-bold text-[#7C5DFA]">
-                          View →
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <BottomNav
-              active="SettledBy"
-              onSelectSettledBy={() => setScreen("settledby_hub")}
-              onSelectGroups={() => setScreen("groups_list")}
-            />
+            <BottomNav active={activeTab} onSelect={handleSelectTab} />
           </div>
         )}
 
         {/* SCREEN 2 & SCREEN 6: GROUP DETAIL */}
-        {(screen === "group_detail" || screen === "updated_group_detail") && (
-          <div className="flex-1 flex flex-col overflow-y-auto relative">
-            <div className="h-28 bg-gradient-to-r from-[#1CC29F] via-teal-500 to-emerald-600 relative px-4 pt-4 flex justify-between items-start shrink-0">
-              <button
-                onClick={() => setScreen("groups_list")}
-                className="w-8 h-8 rounded-full bg-black/25 text-white flex items-center justify-center text-sm backdrop-blur-sm"
-              >
-                ←
-              </button>
-              <button
-                onClick={() => setShowAddExpense(true)}
-                className="px-3 py-1 rounded-full bg-black/25 text-white text-xs font-semibold backdrop-blur-sm"
-              >
-                + Add expense
-              </button>
-            </div>
-
-            <div className="px-5 -mt-7 pb-4">
-              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-white shadow-md flex items-center justify-center text-white font-bold text-lg mb-2">
-                {activeGroup.name.slice(0, 2).toUpperCase()}
-              </div>
-
-              {screen === "updated_group_detail" && (
-                <div className="mb-3 px-3.5 py-2.5 rounded-xl bg-[#ECFDF5] border border-[#1CC29F]/40 flex items-center gap-2 text-xs text-emerald-900 font-medium">
-                  <span className="text-[#1CC29F] font-bold">✓</span>
-                  Settlement Brief ready to share, copied to clipboard
-                </div>
-              )}
-
-              <h1 className="text-xl font-bold text-gray-900">
-                {activeGroup.name}
-              </h1>
-              <p className="text-xs text-gray-600 mt-0.5">
-                {activeGroup.members.length} members • {activeGroup.summaryText}
-              </p>
-
-              <div className="flex items-center gap-2 mt-4 overflow-x-auto pb-1">
-                <button className="px-3.5 py-1.5 rounded-full bg-[#FF652F] text-white text-xs font-semibold shrink-0">
-                  Settle up
+        {activeTab === "Groups" &&
+          (screen === "group_detail" || screen === "updated_group_detail") && (
+            <div className="flex-1 flex flex-col overflow-y-auto relative">
+              <div className="h-28 bg-gradient-to-r from-[#1CC29F] via-teal-500 to-emerald-600 relative px-4 pt-4 flex justify-between items-start shrink-0">
+                <button
+                  onClick={() => setScreen("groups_list")}
+                  className="w-8 h-8 rounded-full bg-black/25 text-white flex items-center justify-center text-sm backdrop-blur-sm"
+                >
+                  ←
                 </button>
                 <button
-                  onClick={() => {
-                    setError(null);
-                    setScreen("input_sheet");
-                  }}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 flex items-center gap-1.5 shadow-sm transition ${
-                    screen === "updated_group_detail"
-                      ? "bg-[#F5F3FF] text-[#7C5DFA] border border-[#7C5DFA]/30"
-                      : "bg-[#7C5DFA] text-white hover:bg-[#6D4AE8]"
-                  }`}
+                  onClick={() => setShowAddExpense(true)}
+                  className="px-3 py-1 rounded-full bg-black/25 text-white text-xs font-bold backdrop-blur-sm"
                 >
-                  <SparkleIcon className="w-3.5 h-3.5" />
-                  <span>
-                    {screen === "updated_group_detail"
-                      ? "Brief Ready"
-                      : "SettledBy"}
-                  </span>
-                </button>
-                <button className="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-medium shrink-0">
-                  Balances
-                </button>
-                <button className="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-medium shrink-0">
-                  Totals
+                  + Add expense
                 </button>
               </div>
-            </div>
 
-            <div className="px-5 pb-20 flex-1">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
-                November 2026
-              </p>
+              <div className="px-5 -mt-7 pb-4 relative z-10">
+                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-white shadow-md flex items-center justify-center text-white font-bold text-lg mb-2">
+                  {activeGroup.name.slice(0, 2).toUpperCase()}
+                </div>
 
-              <div className="space-y-4">
-                {briefHistory
-                  .filter((b) => b.groupName === activeGroup.name)
-                  .map((b, idx) => (
-                    <div
-                      key={idx}
-                      onClick={() => {
-                        setBrief(b);
-                        setScreen("settlement_brief");
-                      }}
-                      className="flex items-center justify-between cursor-pointer bg-[#F5F3FF]/70 p-2.5 rounded-xl border border-[#7C5DFA]/25"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-lg bg-[#7C5DFA]/15 text-[#7C5DFA] flex items-center justify-center">
-                          <SparkleIcon className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <p className="text-sm font-semibold text-gray-900">
-                            Brief Generated
-                          </p>
-                          <p className="text-xs text-gray-500">
-                            Logged via SettledBy • ₹
-                            {b.totalSpend.toLocaleString("en-IN")} verified
-                          </p>
-                        </div>
-                      </div>
-                      <span className="text-xs font-bold text-[#7C5DFA]">
-                        View
-                      </span>
-                    </div>
-                  ))}
+                {screen === "updated_group_detail" && (
+                  <div className="mb-3 px-3.5 py-2.5 rounded-xl bg-[#ECFDF5] border border-[#1CC29F]/40 flex items-center gap-2 text-xs text-emerald-900 font-semibold">
+                    <span className="text-[#1CC29F] font-bold">✓</span>
+                    Settlement Brief ready to share, copied to clipboard
+                  </div>
+                )}
 
-                {activeGroup.expenses.map((exp) => (
-                  <div
-                    key={exp.id}
-                    className="flex items-center justify-between"
+                <h1 className="text-xl font-bold text-gray-900">
+                  {activeGroup.name}
+                </h1>
+                <p className="text-sm text-gray-600 font-medium mt-0.5">
+                  {activeGroup.members.length} members • {activeGroup.summaryText}
+                </p>
+
+                <div className="flex items-center gap-2 mt-4 overflow-x-auto pb-1">
+                  <button className="px-4 py-1.5 rounded-full bg-[#FF652F] text-white text-xs font-bold shrink-0">
+                    Settle up
+                  </button>
+                  <button
+                    onClick={() => {
+                      setError(null);
+                      setScreen("input_sheet");
+                    }}
+                    className={`px-4 py-1.5 rounded-full text-xs font-bold shrink-0 flex items-center gap-1.5 shadow-sm transition ${
+                      screen === "updated_group_detail"
+                        ? "bg-[#F5F3FF] text-[#7C5DFA] border border-[#7C5DFA]/30"
+                        : "bg-[#7C5DFA] text-white hover:bg-[#6D4AE8]"
+                    }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="text-center w-7 text-[11px] text-gray-500 leading-tight">
-                        {exp.month}
-                        <br />
-                        <span className="text-sm font-semibold text-gray-800">
-                          {exp.day}
+                    <SparkleIcon className="w-3.5 h-3.5" />
+                    <span>
+                      {screen === "updated_group_detail"
+                        ? "Brief Ready"
+                        : "SettledBy"}
+                    </span>
+                  </button>
+                  <button className="px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-semibold shrink-0">
+                    Balances
+                  </button>
+                  <button className="px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-semibold shrink-0">
+                    Totals
+                  </button>
+                </div>
+              </div>
+
+              <div className="px-5 pb-20 flex-1">
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">
+                  November 2026
+                </p>
+
+                <div className="space-y-4">
+                  {briefHistory
+                    .filter((b) => b.groupName === activeGroup.name)
+                    .map((b, idx) => (
+                      <div
+                        key={idx}
+                        onClick={() => {
+                          setBrief(b);
+                          setScreen("settlement_brief");
+                        }}
+                        className="flex items-center justify-between cursor-pointer bg-[#F5F3FF]/70 p-3 rounded-xl border border-[#7C5DFA]/25"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="w-9 h-9 rounded-lg bg-[#7C5DFA]/15 text-[#7C5DFA] flex items-center justify-center">
+                            <SparkleIcon className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-bold text-gray-900">
+                              Brief Generated
+                            </p>
+                            <p className="text-xs text-gray-600">
+                              Logged via SettledBy • ₹
+                              {b.totalSpend.toLocaleString("en-IN")} verified
+                            </p>
+                          </div>
+                        </div>
+                        <span className="text-xs font-bold text-[#7C5DFA]">
+                          View
                         </span>
                       </div>
-                      <div className="w-9 h-9 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center">
-                        <CategoryIcon category={exp.category} />
-                      </div>
-                      <div>
-                        <p className="text-sm font-semibold text-gray-900">
-                          {exp.title}
-                        </p>
-                        <p className="text-xs text-gray-500">
-                          {exp.paidBy} paid ₹
-                          {exp.amount.toLocaleString("en-IN")}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <p
-                        className={`text-[11px] font-medium ${
-                          exp.positive ? "text-[#1CC29F]" : "text-[#FF652F]"
-                        }`}
-                      >
-                        {exp.statusText}
-                      </p>
-                      <p
-                        className={`text-sm font-bold ${
-                          exp.positive ? "text-[#1CC29F]" : "text-[#FF652F]"
-                        }`}
-                      >
-                        ₹{exp.shareAmount.toLocaleString("en-IN")}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+                    ))}
 
-            <BottomNav
-              active="Groups"
-              onSelectSettledBy={() => setScreen("settledby_hub")}
-              onSelectGroups={() => setScreen("groups_list")}
-            />
-          </div>
-        )}
+                  {activeGroup.expenses.map((exp) => (
+                    <div
+                      key={exp.id}
+                      className="flex items-center justify-between"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="text-center w-7 text-[11px] text-gray-500 leading-tight">
+                          {exp.month}
+                          <br />
+                          <span className="text-sm font-bold text-gray-800">
+                            {exp.day}
+                          </span>
+                        </div>
+                        <div className="w-9 h-9 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center">
+                          <CategoryIcon category={exp.category} />
+                        </div>
+                        <div>
+                          <p className="text-sm font-bold text-gray-900">
+                            {exp.title}
+                          </p>
+                          <p className="text-xs text-gray-500 font-medium">
+                            {exp.paidBy} paid ₹
+                            {exp.amount.toLocaleString("en-IN")}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p
+                          className={`text-[11px] font-semibold ${
+                            exp.positive ? "text-[#1CC29F]" : "text-[#FF652F]"
+                          }`}
+                        >
+                          {exp.statusText}
+                        </p>
+                        <p
+                          className={`text-sm font-bold ${
+                            exp.positive ? "text-[#1CC29F]" : "text-[#FF652F]"
+                          }`}
+                        >
+                          ₹{exp.shareAmount.toLocaleString("en-IN")}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <BottomNav active={activeTab} onSelect={handleSelectTab} />
+            </div>
+          )}
 
         {/* SCREEN 3: SETTLEDBY INPUT SHEET */}
-        {screen === "input_sheet" && (
+        {activeTab === "Groups" && screen === "input_sheet" && (
           <div className="flex-1 flex flex-col">
             <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
               <button
                 onClick={() => setScreen("group_detail")}
-                className="text-[#1CC29F] text-sm font-medium"
+                className="text-[#1CC29F] text-sm font-bold"
               >
                 Cancel
               </button>
-              <span className="font-semibold text-gray-900 flex items-center gap-1.5">
+              <span className="font-bold text-gray-900 flex items-center gap-1.5">
                 <SparkleIcon className="w-4 h-4 text-[#7C5DFA]" />
                 SettledBy
               </span>
               <button
                 onClick={handleGenerate}
                 disabled={loading}
-                className="text-[#7C5DFA] text-sm font-semibold disabled:opacity-50"
+                className="text-[#7C5DFA] text-sm font-bold disabled:opacity-50"
               >
                 {loading ? "..." : "Generate"}
               </button>
             </div>
 
             <div className="p-5 flex-1 flex flex-col">
-              <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
+              <div className="flex items-center justify-between text-xs font-semibold text-gray-500 mb-3">
                 <span>
                   Group: {activeGroup.name} • {activeGroup.members.length}{" "}
                   members
                 </span>
-                <span className="px-2 py-0.5 bg-gray-100 rounded-full">
+                <span className="px-2.5 py-0.5 bg-gray-100 rounded-full">
                   Private draft
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#F5F3FF] border border-[#7C5DFA]/20 text-xs text-[#4C1D95] mb-4 flex items-start gap-2.5">
+              <div className="p-3.5 rounded-xl bg-[#F5F3FF] border border-[#7C5DFA]/20 text-xs text-[#4C1D95] mb-4 flex items-start gap-2.5 font-medium">
                 <svg
                   className="w-4 h-4 text-[#7C5DFA] shrink-0 mt-0.5"
                   fill="none"
@@ -730,7 +814,7 @@ export default function SettledByApp() {
                     setRawText(SAMPLE_TRIP_TEXT);
                     setError(null);
                   }}
-                  className="px-4 py-2 rounded-full bg-[#F5F3FF] text-[#7C5DFA] text-xs font-semibold border border-[#7C5DFA]/25 hover:bg-[#EDE9FE] transition flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-full bg-[#F5F3FF] text-[#7C5DFA] text-xs font-bold border border-[#7C5DFA]/25 hover:bg-[#EDE9FE] transition flex items-center gap-1.5"
                 >
                   <SparkleIcon className="w-3.5 h-3.5" />
                   Load Sample Goa Trip
@@ -738,7 +822,7 @@ export default function SettledByApp() {
               </div>
 
               {error && (
-                <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+                <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
                   {error}
                 </div>
               )}
@@ -747,7 +831,7 @@ export default function SettledByApp() {
                 <button
                   onClick={handleGenerate}
                   disabled={loading}
-                  className="w-full py-3.5 rounded-xl bg-[#7C5DFA] text-white font-semibold text-sm shadow-md hover:bg-[#6D4AE8] disabled:opacity-60 transition flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-xl bg-[#7C5DFA] text-white font-bold text-sm shadow-md hover:bg-[#6D4AE8] disabled:opacity-60 transition flex items-center justify-center gap-2"
                 >
                   <SparkleIcon className="w-4 h-4" />
                   <span>
@@ -762,19 +846,19 @@ export default function SettledByApp() {
         )}
 
         {/* SCREEN 4: AMBIGUITY & ITEM REVIEW */}
-        {screen === "review_split" && llmData && (
+        {activeTab === "Groups" && screen === "review_split" && llmData && (
           <div className="flex-1 flex flex-col overflow-y-auto">
             <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10">
               <button
                 onClick={() => setScreen("input_sheet")}
-                className="text-gray-700 text-sm font-medium"
+                className="text-gray-700 text-sm font-bold"
               >
                 ← Back
               </button>
-              <span className="font-semibold text-gray-900">Review Split</span>
+              <span className="font-bold text-gray-900">Review Split</span>
               <button
                 onClick={handleConfirmReview}
-                className="text-[#7C5DFA] text-sm font-semibold"
+                className="text-[#7C5DFA] text-sm font-bold"
               >
                 Confirm
               </button>
@@ -787,7 +871,7 @@ export default function SettledByApp() {
                     <h2 className="text-sm font-bold text-gray-900">
                       Ambiguities Found ({llmData.ambiguities.length})
                     </h2>
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#F5F3FF] text-[#7C5DFA] font-medium">
+                    <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#F5F3FF] text-[#7C5DFA] font-bold">
                       Needs input
                     </span>
                   </div>
@@ -798,7 +882,7 @@ export default function SettledByApp() {
                         key={amb.id}
                         className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200"
                       >
-                        <p className="text-xs font-semibold text-amber-950 mb-2.5">
+                        <p className="text-xs font-bold text-amber-950 mb-2.5">
                           {amb.question}
                         </p>
                         <div className="flex flex-wrap gap-2">
@@ -810,7 +894,7 @@ export default function SettledByApp() {
                                 onClick={() =>
                                   handleToggleAmbiguity(amb.id, opt.value)
                                 }
-                                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                                className={`px-3 py-1.5 rounded-full text-xs font-bold transition ${
                                   active
                                     ? "bg-[#7C5DFA] text-white"
                                     : "bg-white text-gray-700 border border-gray-200"
@@ -832,7 +916,7 @@ export default function SettledByApp() {
                   <h2 className="text-sm font-bold text-gray-900">
                     Parsed Expenses ({llmData.parsedExpenses.length})
                   </h2>
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs font-semibold text-gray-500">
                     ₹
                     {llmData.parsedExpenses
                       .reduce((s, e) => s + e.amount, 0)
@@ -848,10 +932,10 @@ export default function SettledByApp() {
                       className="p-3 rounded-xl border border-gray-200 flex items-center justify-between"
                     >
                       <div>
-                        <p className="text-sm font-semibold text-gray-900">
+                        <p className="text-sm font-bold text-gray-900">
                           {exp.title}
                         </p>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-gray-500 font-medium">
                           Paid by {exp.paidBy}, {exp.participants.length} people
                         </p>
                       </div>
@@ -866,7 +950,7 @@ export default function SettledByApp() {
               <div className="pt-2">
                 <button
                   onClick={handleConfirmReview}
-                  className="w-full py-3.5 rounded-xl bg-[#7C5DFA] text-white font-semibold text-sm shadow-md hover:bg-[#6D4AE8]"
+                  className="w-full py-3.5 rounded-xl bg-[#7C5DFA] text-white font-bold text-sm shadow-md hover:bg-[#6D4AE8]"
                 >
                   Confirm
                 </button>
@@ -876,21 +960,19 @@ export default function SettledByApp() {
         )}
 
         {/* SCREEN 5: VERIFIED SETTLEMENT BRIEF */}
-        {screen === "settlement_brief" && brief && (
+        {activeTab === "Groups" && screen === "settlement_brief" && brief && (
           <div className="flex-1 flex flex-col overflow-y-auto">
             <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10">
               <button
                 onClick={() => setScreen("review_split")}
-                className="text-gray-700 text-sm font-medium"
+                className="text-gray-700 text-sm font-bold"
               >
                 ← Back
               </button>
-              <span className="font-semibold text-gray-900">
-                Settlement Brief
-              </span>
+              <span className="font-bold text-gray-900">Settlement Brief</span>
               <button
                 onClick={() => setScreen("updated_group_detail")}
-                className="text-[#1CC29F] text-sm font-semibold"
+                className="text-[#1CC29F] text-sm font-bold"
               >
                 Done
               </button>
@@ -902,7 +984,7 @@ export default function SettledByApp() {
                   <h2 className="text-sm font-bold text-gray-900">
                     Who Owes Whom (Netted)
                   </h2>
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#1CC29F] font-semibold border border-[#1CC29F]/30">
+                  <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#1CC29F] font-bold border border-[#1CC29F]/30">
                     ✓ Verified
                   </span>
                 </div>
@@ -912,7 +994,7 @@ export default function SettledByApp() {
                       key={idx}
                       className="py-2.5 flex items-center justify-between text-sm"
                     >
-                      <span className="font-medium text-gray-800">
+                      <span className="font-semibold text-gray-800">
                         {t.from} → {t.to}
                       </span>
                       <span className="font-bold text-[#1CC29F]">
@@ -932,7 +1014,7 @@ export default function SettledByApp() {
                     <h2 className="text-sm font-bold text-gray-900">
                       Itemized Math
                     </h2>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-gray-500 font-medium">
                       Exact per-person share • ₹
                       {brief.totalSpend.toLocaleString("en-IN")} total
                     </p>
@@ -950,7 +1032,7 @@ export default function SettledByApp() {
                         className="flex items-center justify-between text-xs text-gray-600"
                       >
                         <span>{line.label}</span>
-                        <span className="font-semibold text-gray-900">
+                        <span className="font-bold text-gray-900">
                           ₹{Math.abs(line.amount).toLocaleString("en-IN")}
                         </span>
                       </div>
@@ -964,7 +1046,9 @@ export default function SettledByApp() {
                   <h2 className="text-sm font-bold text-gray-900">
                     Neutral Group Summary
                   </h2>
-                  <span className="text-xs text-gray-500">Ready to paste</span>
+                  <span className="text-xs font-medium text-gray-500">
+                    Ready to paste
+                  </span>
                 </div>
                 <pre className="p-3.5 rounded-xl bg-[#F6F7F9] border border-gray-200 text-xs text-gray-700 whitespace-pre-wrap font-sans leading-relaxed">
                   {brief.neutralSummaryText}
@@ -973,7 +1057,7 @@ export default function SettledByApp() {
 
               <button
                 onClick={handleCopyBrief}
-                className="w-full py-3.5 rounded-xl bg-[#1CC29F] text-white font-semibold text-sm shadow-md hover:bg-[#17ab8b] transition"
+                className="w-full py-3.5 rounded-xl bg-[#1CC29F] text-white font-bold text-sm shadow-md hover:bg-[#17ab8b] transition"
               >
                 {copied ? "✓ Copied Brief to Clipboard!" : "Copy Brief"}
               </button>
@@ -999,7 +1083,7 @@ export default function SettledByApp() {
                 </button>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">
+                <label className="block text-xs font-bold text-gray-600 mb-1">
                   Group name
                 </label>
                 <input
@@ -1012,7 +1096,7 @@ export default function SettledByApp() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">
+                <label className="block text-xs font-bold text-gray-600 mb-1">
                   Type
                 </label>
                 <div className="grid grid-cols-4 gap-2">
@@ -1021,7 +1105,7 @@ export default function SettledByApp() {
                       type="button"
                       key={t}
                       onClick={() => setNewGroupType(t)}
-                      className={`py-1.5 rounded-lg text-xs font-semibold border ${
+                      className={`py-1.5 rounded-lg text-xs font-bold border ${
                         newGroupType === t
                           ? "bg-[#1CC29F]/10 border-[#1CC29F] text-[#1CC29F]"
                           : "border-gray-200 text-gray-600"
@@ -1042,14 +1126,14 @@ export default function SettledByApp() {
                 )}
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">
+                <label className="block text-xs font-bold text-gray-600 mb-1">
                   Members
                 </label>
                 <div className="flex flex-wrap gap-1.5 mb-2">
                   {newMembers.map((m) => (
                     <span
                       key={m}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gray-100 text-xs font-medium text-gray-800"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gray-100 text-xs font-semibold text-gray-800"
                     >
                       {m}
                       {m !== "You" && (
@@ -1086,7 +1170,7 @@ export default function SettledByApp() {
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-[#1CC29F] text-white font-semibold text-sm"
+                className="w-full py-2.5 rounded-xl bg-[#1CC29F] text-white font-bold text-sm"
               >
                 Save Group
               </button>
@@ -1114,7 +1198,7 @@ export default function SettledByApp() {
                 </button>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">
+                <label className="block text-xs font-bold text-gray-600 mb-1">
                   Description
                 </label>
                 <input
@@ -1128,7 +1212,7 @@ export default function SettledByApp() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1">
+                  <label className="block text-xs font-bold text-gray-600 mb-1">
                     Amount (₹)
                   </label>
                   <input
@@ -1141,7 +1225,7 @@ export default function SettledByApp() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1">
+                  <label className="block text-xs font-bold text-gray-600 mb-1">
                     Paid by
                   </label>
                   <select
@@ -1159,7 +1243,7 @@ export default function SettledByApp() {
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-[#1CC29F] text-white font-semibold text-sm"
+                className="w-full py-2.5 rounded-xl bg-[#1CC29F] text-white font-bold text-sm"
               >
                 Save Expense
               </button>
@@ -1212,43 +1296,33 @@ function CategoryIcon({
 
 function BottomNav({
   active,
-  onSelectSettledBy,
-  onSelectGroups,
+  onSelect,
 }: {
-  active: "Friends" | "Groups" | "SettledBy" | "Activity" | "Account";
-  onSelectSettledBy: () => void;
-  onSelectGroups: () => void;
+  active: TabId;
+  onSelect: (tab: TabId) => void;
 }) {
+  const tabs: TabId[] = ["Friends", "Groups", "Activity", "Account"];
   return (
-    <div className="border-t border-gray-200 bg-white px-3 py-2 flex items-center justify-around text-[11px] mt-auto">
-      <button className="flex flex-col items-center gap-0.5 text-gray-400 font-semibold">
-        <span className="text-xs">Friends</span>
-      </button>
-      <button
-        onClick={onSelectGroups}
-        className={`flex flex-col items-center gap-0.5 font-bold ${
-          active === "Groups" ? "text-[#1CC29F]" : "text-gray-500"
-        }`}
-      >
-        <span className="text-xs">Groups</span>
-      </button>
-      <button
-        onClick={onSelectSettledBy}
-        className={`flex items-center gap-1 px-3 py-1.5 rounded-full font-bold text-xs shadow-sm transition ${
-          active === "SettledBy"
-            ? "bg-[#7C5DFA] text-white"
-            : "bg-[#F5F3FF] text-[#7C5DFA] border border-[#7C5DFA]/30"
-        }`}
-      >
-        <SparkleIcon className="w-3.5 h-3.5" />
-        <span>SettledBy</span>
-      </button>
-      <button className="flex flex-col items-center gap-0.5 text-gray-400 font-semibold">
-        <span className="text-xs">Activity</span>
-      </button>
-      <button className="flex flex-col items-center gap-0.5 text-gray-400 font-semibold">
-        <span className="text-xs">Account</span>
-      </button>
+    <div className="border-t border-gray-200 bg-white px-4 py-2.5 flex items-center justify-around text-xs mt-auto">
+      {tabs.map((name) => {
+        const isActive = name === active;
+        return (
+          <button
+            key={name}
+            onClick={() => onSelect(name)}
+            className={`flex flex-col items-center gap-0.5 font-bold transition ${
+              isActive ? "text-[#1CC29F]" : "text-gray-400 hover:text-gray-600"
+            }`}
+          >
+            <div
+              className={`w-1.5 h-1.5 rounded-full mb-0.5 ${
+                isActive ? "bg-[#1CC29F]" : "bg-transparent"
+              }`}
+            />
+            <span>{name}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }
