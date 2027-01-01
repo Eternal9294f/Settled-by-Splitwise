@@ -25,10 +25,49 @@ export async function POST(req: NextRequest) {
     if (!text || typeof text !== "string" || !text.trim()) {
       return NextResponse.json({ error: "Please provide review or post text." }, { status: 400 });
     }
+    const groqKey = process.env.GROQ_API_KEY?.trim();
+    if (groqKey) {
+      const groqRes = await fetch(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${groqKey}`,
+          },
+          body: JSON.stringify({
+            model: "llama-3.3-70b-versatile",
+            response_format: { type: "json_object" },
+            temperature: 0.1,
+            messages: [
+              { role: "system", content: SYSTEM_PROMPT },
+              { role: "user", content: text },
+            ],
+          }),
+        }
+      );
+      if (!groqRes.ok) {
+        const errText = await groqRes.text();
+        return NextResponse.json(
+          { error: `Groq API error: ${groqRes.status}`, details: errText },
+          { status: 502 }
+        );
+      }
+      const groqData = await groqRes.json();
+      const content = groqData?.choices?.[0]?.message?.content;
+      if (!content) {
+        return NextResponse.json(
+          { error: "Empty response from Groq." },
+          { status: 502 }
+        );
+      }
+      return NextResponse.json(JSON.parse(content));
+    }
+
     const apiKey = process.env.GEMINI_API_KEY?.trim();
     if (!apiKey) {
       return NextResponse.json(
-        { error: "GEMINI_API_KEY is not configured in Environment Variables." },
+        { error: "Neither GROQ_API_KEY nor GEMINI_API_KEY is configured." },
         { status: 500 }
       );
     }
