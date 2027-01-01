@@ -327,50 +327,58 @@ export default function SettledByApp() {
     <div className="min-h-screen bg-[#E2E8F0] flex flex-col items-center justify-center p-0 sm:py-6 sm:px-6 font-sans text-[#111827]">
       <div className="w-full max-w-[920px] flex flex-col lg:flex-row items-center justify-center gap-10">
         {/* Desktop Side Context Panel (hidden on mobile) */}
-        <aside className="hidden lg:flex flex-col max-w-[360px] space-y-5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#7C5DFA]/30 shadow-sm w-fit">
-            <SparkleIcon className="w-4 h-4 text-[#7C5DFA]" />
-            <span className="text-xs font-bold text-gray-900">
-              SettledBy • AI Split Brief for Splitwise
+        <aside className="hidden lg:flex flex-col max-w-[380px] space-y-6">
+          <div className="flex flex-col items-center text-center bg-white px-5 py-3.5 rounded-2xl border border-[#7C5DFA]/30 shadow-sm w-fit">
+            <div className="flex items-center gap-2">
+              <SparkleIcon className="w-5 h-5 text-[#7C5DFA]" />
+              <span className="text-lg font-extrabold text-slate-900">
+                SettledBy
+              </span>
+            </div>
+            <span className="text-xs font-bold text-[#7C5DFA] mt-0.5">
+              AI Split Brief for Splitwise
             </span>
           </div>
 
-          <div className="space-y-2">
-            <h2 className="text-2xl font-bold text-slate-900 leading-snug">
+          <div className="space-y-2.5">
+            <h2 className="text-3xl font-extrabold text-slate-900 leading-tight">
               Close shared trip &amp; group bills within 7 days.
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-base text-slate-800 font-medium leading-relaxed">
               86% of Indian users settle via Direct UPI outside Splitwise, but
               balances stay open &gt;7 days because 64% doubt messy math and 36%
               feel awkward chasing friends.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/90 border border-slate-200 shadow-sm space-y-3 text-xs text-slate-700">
-            <p className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
+          <div className="p-5 rounded-2xl bg-white border border-slate-300 shadow-sm space-y-3 text-sm text-slate-800">
+            <p className="font-extrabold text-slate-900 uppercase tracking-wider text-xs">
               How to Test (3 Steps)
             </p>
-            <div className="space-y-2">
+            <div className="space-y-2.5 font-medium">
               <p>
-                <span className="font-bold text-[#7C5DFA]">1.</span> Open any
-                group (or create a new one) and tap{" "}
-                <span className="font-semibold">SettledBy</span>.
+                <span className="font-extrabold text-[#7C5DFA]">1.</span> Open
+                any group (or create a new one) and tap{" "}
+                <span className="font-bold text-slate-900">SettledBy</span>.
               </p>
               <p>
-                <span className="font-bold text-[#7C5DFA]">2.</span> Paste messy
-                trip notes or tap{" "}
-                <span className="font-semibold">Load Sample Goa Trip</span>,
-                then tap <span className="font-semibold">Generate</span>.
+                <span className="font-extrabold text-[#7C5DFA]">2.</span> Paste
+                messy trip notes or tap{" "}
+                <span className="font-bold text-slate-900">
+                  Load Sample Goa Trip
+                </span>
+                , then tap{" "}
+                <span className="font-bold text-slate-900">Generate</span>.
               </p>
               <p>
-                <span className="font-bold text-[#7C5DFA]">3.</span> Resolve any
-                flagged ambiguities, verify the itemized math, and copy the
-                neutral summary.
+                <span className="font-extrabold text-[#7C5DFA]">3.</span>{" "}
+                Resolve any flagged ambiguities, verify the itemized math, and
+                copy the neutral summary.
               </p>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-semibold w-fit">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold w-fit shadow-sm">
             Zero auto-reminders • Zero rewards • Never contacts anyone
           </div>
         </aside>
