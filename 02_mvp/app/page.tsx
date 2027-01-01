@@ -172,6 +172,29 @@ export default function SettledByApp() {
     "settle_up" | "balances" | "totals" | null
   >(null);
 
+  // Local 3-step Product Tour
+  const [tourStep, setTourStep] = useState<number | null>(null);
+  const TOUR_STEPS = [
+    {
+      title: "1. Open Any Group & Tap SettledBy",
+      desc: "Start on Groups, open Goa Trip (or create your own group), and tap the purple SettledBy pill.",
+      tab: "Groups" as TabId,
+      scr: "group_detail" as ScreenId,
+    },
+    {
+      title: "2. Paste Messy Notes or WhatsApp Chat",
+      desc: "Paste unstructured trip notes and partial UPI payments, or tap Load Sample Goa Trip, then hit Generate.",
+      tab: "Groups" as TabId,
+      scr: "input_sheet" as ScreenId,
+    },
+    {
+      title: "3. Verify Math & Copy Neutral Brief",
+      desc: "Confirm any flagged ambiguities, inspect itemized math, and copy a factual summary for WhatsApp.",
+      tab: "Groups" as TabId,
+      scr: "settlement_brief" as ScreenId,
+    },
+  ];
+
   // Per-group SettledBy drafts & history
   const [draftsByGroup, setDraftsByGroup] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
@@ -401,8 +424,20 @@ export default function SettledByApp() {
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold w-fit shadow-sm">
-            Zero auto-reminders • Zero rewards • Never contacts anyone
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold w-fit shadow-sm">
+              Zero auto-reminders • Zero rewards • Never contacts anyone
+            </div>
+            <button
+              onClick={() => {
+                setTourStep(0);
+                setActiveTab(TOUR_STEPS[0].tab);
+                setScreen(TOUR_STEPS[0].scr);
+              }}
+              className="px-4 py-2 rounded-xl bg-[#7C5DFA] text-white text-xs font-bold shadow-sm hover:bg-[#6D4AE8] transition"
+            >
+              ✨ Take a 30s Tour
+            </button>
           </div>
         </aside>
 
@@ -1524,6 +1559,142 @@ export default function SettledByApp() {
           </div>
         </div>
       </div>
+      {/* 3-Step Product Tour Floating Card */}
+      {tourStep !== null && (
+        <div className="fixed bottom-5 left-5 z-50 max-w-xs bg-white border-2 border-[#7C5DFA] rounded-2xl p-4 shadow-2xl space-y-2">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[#7C5DFA]">
+            <span>PRODUCT TOUR ({tourStep + 1}/3)</span>
+            <button onClick={() => setTourStep(null)} className="text-gray-400 hover:text-gray-700">
+              Exit
+            </button>
+          </div>
+          <p className="text-sm font-bold text-gray-900">{TOUR_STEPS[tourStep].title}</p>
+          <p className="text-xs text-gray-600">{TOUR_STEPS[tourStep].desc}</p>
+          <div className="flex justify-between pt-2">
+            <button
+              disabled={tourStep === 0}
+              onClick={() => {
+                const prev = tourStep - 1;
+                setTourStep(prev);
+                setActiveTab(TOUR_STEPS[prev].tab);
+                setScreen(TOUR_STEPS[prev].scr);
+              }}
+              className="px-3 py-1 rounded-lg bg-gray-100 text-xs font-bold text-gray-700 disabled:opacity-40"
+            >
+              Back
+            </button>
+            <button
+              onClick={() => {
+                if (tourStep + 1 >= TOUR_STEPS.length) {
+                  setTourStep(null);
+                  setScreen("groups_list");
+                } else {
+                  const nxt = tourStep + 1;
+                  if (TOUR_STEPS[nxt].scr === "settlement_brief" && !brief) {
+                    setBrief({
+                      groupName: "Goa Trip",
+                      totalSpend: 11600,
+                      expenseCount: 3,
+                      nettedTransfers: [
+                        { from: "Rahul", to: "You", amount: 1250 },
+                        { from: "Priya", to: "Sam", amount: 950 },
+                      ],
+                      memberBreakdowns: [
+                        {
+                          member: "You",
+                          netBalance: 1250,
+                          lines: [
+                            { label: "Airport Cab (Rs 2,400 / 4)", amount: 600 },
+                            { label: "Beach Shack Dinner (Rs 3,200 / 4)", amount: 800 },
+                            { label: "Airbnb Stay (Rs 6,000 / 4)", amount: 1500 },
+                          ],
+                        },
+                      ],
+                      neutralSummaryText:
+                        "Goa Trip: Final Split Summary\nTotal verified spend: Rs 11,600 across 3 bills.\n\nWho owes whom:\n- Rahul -> You: Rs 1,250\n- Priya -> Sam: Rs 950\n\nGenerated via SettledBy (Splitwise)",
+                      generatedAt: new Date().toISOString(),
+                    });
+                  }
+                  setTourStep(nxt);
+                  setActiveTab(TOUR_STEPS[nxt].tab);
+                  setScreen(TOUR_STEPS[nxt].scr);
+                }
+              }}
+              className="px-3 py-1 rounded-lg bg-[#1CC29F] text-white text-xs font-bold"
+            >
+              {tourStep + 1 >= TOUR_STEPS.length ? "Finish" : "Next →"}
+            </button>
+          </div>
+        </div>
+      )}
+      {/* 3-Step Product Tour Floating Card */}
+      {tourStep !== null && (
+        <div className="fixed bottom-5 left-5 z-50 max-w-xs bg-white border-2 border-[#7C5DFA] rounded-2xl p-4 shadow-2xl space-y-2">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[#7C5DFA]">
+            <span>PRODUCT TOUR ({tourStep + 1}/3)</span>
+            <button onClick={() => setTourStep(null)} className="text-gray-400 hover:text-gray-700">
+              Exit
+            </button>
+          </div>
+          <p className="text-sm font-bold text-gray-900">{TOUR_STEPS[tourStep].title}</p>
+          <p className="text-xs text-gray-600">{TOUR_STEPS[tourStep].desc}</p>
+          <div className="flex justify-between pt-2">
+            <button
+              disabled={tourStep === 0}
+              onClick={() => {
+                const prev = tourStep - 1;
+                setTourStep(prev);
+                setActiveTab(TOUR_STEPS[prev].tab);
+                setScreen(TOUR_STEPS[prev].scr);
+              }}
+              className="px-3 py-1 rounded-lg bg-gray-100 text-xs font-bold text-gray-700 disabled:opacity-40"
+            >
+              Back
+            </button>
+            <button
+              onClick={() => {
+                if (tourStep + 1 >= TOUR_STEPS.length) {
+                  setTourStep(null);
+                  setScreen("groups_list");
+                } else {
+                  const nxt = tourStep + 1;
+                  if (TOUR_STEPS[nxt].scr === "settlement_brief" && !brief) {
+                    setBrief({
+                      groupName: "Goa Trip",
+                      totalSpend: 11600,
+                      expenseCount: 3,
+                      nettedTransfers: [
+                        { from: "Rahul", to: "You", amount: 1250 },
+                        { from: "Priya", to: "Sam", amount: 950 },
+                      ],
+                      memberBreakdowns: [
+                        {
+                          member: "You",
+                          netBalance: 1250,
+                          lines: [
+                            { label: "Airport Cab (Rs 2,400 / 4)", amount: 600 },
+                            { label: "Beach Shack Dinner (Rs 3,200 / 4)", amount: 800 },
+                            { label: "Airbnb Stay (Rs 6,000 / 4)", amount: 1500 },
+                          ],
+                        },
+                      ],
+                      neutralSummaryText:
+                        "Goa Trip: Final Split Summary\nTotal verified spend: Rs 11,600 across 3 bills.\n\nWho owes whom:\n- Rahul -> You: Rs 1,250\n- Priya -> Sam: Rs 950\n\nGenerated via SettledBy (Splitwise)",
+                      generatedAt: new Date().toISOString(),
+                    });
+                  }
+                  setTourStep(nxt);
+                  setActiveTab(TOUR_STEPS[nxt].tab);
+                  setScreen(TOUR_STEPS[nxt].scr);
+                }
+              }}
+              className="px-3 py-1 rounded-lg bg-[#1CC29F] text-white text-xs font-bold"
+            >
+              {tourStep + 1 >= TOUR_STEPS.length ? "Finish" : "Next →"}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
