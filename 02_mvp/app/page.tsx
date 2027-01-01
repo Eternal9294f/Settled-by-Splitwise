@@ -342,13 +342,16 @@ export default function SettledByApp() {
               <span className="text-lg font-bold text-gray-900">Friends</span>
               <span className="text-[#1CC29F] font-bold text-sm">Add friends</span>
             </div>
-            <div className="px-5 pb-4">
+            <div className="px-5 pb-4 flex items-center justify-between">
               <p className="text-lg font-bold text-gray-900">
                 Overall, you are owed{" "}
                 <span className="text-[#1CC29F]">₹3,250</span>
               </p>
+              <svg className="w-5 h-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 4h18M6 12h12M10 20h4" />
+              </svg>
             </div>
-            <div className="flex-1 divide-y divide-gray-100 px-5 overflow-y-auto">
+            <div className="flex-1 divide-y divide-gray-100 px-5 overflow-y-auto pb-20">
               {[
                 { name: "Kabir", amount: "owes you ₹2,400", pos: true },
                 { name: "Rahul", amount: "owes you ₹1,650", pos: true },
@@ -377,7 +380,13 @@ export default function SettledByApp() {
                   </span>
                 </div>
               ))}
+              <div className="pt-5 flex justify-center">
+                <button className="px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold">
+                  Add more friends
+                </button>
+              </div>
             </div>
+            <AddExpenseFAB onClick={() => setShowAddExpense(true)} />
             <BottomNav active={activeTab} onSelect={handleSelectTab} />
           </div>
         )}
@@ -388,7 +397,7 @@ export default function SettledByApp() {
             <div className="px-5 pt-6 pb-4 border-b border-gray-100">
               <h1 className="text-lg font-bold text-gray-900">Recent activity</h1>
             </div>
-            <div className="flex-1 divide-y divide-gray-100 px-5 overflow-y-auto">
+            <div className="flex-1 divide-y divide-gray-100 px-5 overflow-y-auto pb-20">
               {briefHistory.map((b, i) => (
                 <button
                   key={i}
@@ -397,8 +406,11 @@ export default function SettledByApp() {
                     setActiveTab("Groups");
                     setScreen("settlement_brief");
                   }}
-                  className="w-full py-4 flex items-center justify-between text-left"
+                  className="w-full py-4 flex items-start gap-3.5 text-left"
                 >
+                  <div className="w-10 h-10 rounded-lg bg-[#F5F3FF] text-[#7C5DFA] flex items-center justify-center shrink-0 mt-0.5">
+                    <SparkleIcon className="w-5 h-5" />
+                  </div>
                   <div>
                     <p className="text-sm font-bold text-gray-900">
                       You generated a SettledBy Brief in &ldquo;{b.groupName}&rdquo;
@@ -406,26 +418,40 @@ export default function SettledByApp() {
                     <p className="text-xs text-[#7C5DFA] font-semibold mt-0.5">
                       ₹{b.totalSpend.toLocaleString("en-IN")} verified • Tap to view
                     </p>
+                    <p className="text-[11px] text-gray-400 mt-0.5">Just now</p>
                   </div>
                 </button>
               ))}
-              <div className="py-4">
-                <p className="text-sm font-semibold text-gray-900">
-                  Rahul added &ldquo;Airport Cab&rdquo; in &ldquo;Goa Trip&rdquo;
-                </p>
-                <p className="text-xs text-[#1CC29F] font-bold mt-0.5">
-                  You lent ₹1,600
-                </p>
+              <div className="py-4 flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <CategoryIcon category="cab" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-gray-900">
+                    Rahul added &ldquo;Airport Cab&rdquo; in &ldquo;Goa Trip&rdquo;
+                  </p>
+                  <p className="text-xs text-[#1CC29F] font-bold mt-0.5">
+                    You lent ₹1,600
+                  </p>
+                  <p className="text-[11px] text-gray-400 mt-0.5">2 hours ago</p>
+                </div>
               </div>
-              <div className="py-4">
-                <p className="text-sm font-semibold text-gray-900">
-                  You added &ldquo;Beach Shack Dinner&rdquo; in &ldquo;Goa Trip&rdquo;
-                </p>
-                <p className="text-xs text-[#1CC29F] font-bold mt-0.5">
-                  You lent ₹2,400
-                </p>
+              <div className="py-4 flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <CategoryIcon category="food" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-gray-900">
+                    You added &ldquo;Beach Shack Dinner&rdquo; in &ldquo;Goa Trip&rdquo;
+                  </p>
+                  <p className="text-xs text-[#1CC29F] font-bold mt-0.5">
+                    You lent ₹2,400
+                  </p>
+                  <p className="text-[11px] text-gray-400 mt-0.5">Thursday at 11:29 PM</p>
+                </div>
               </div>
             </div>
+            <AddExpenseFAB onClick={() => setShowAddExpense(true)} />
             <BottomNav active={activeTab} onSelect={handleSelectTab} />
           </div>
         )}
@@ -1294,6 +1320,20 @@ function CategoryIcon({
   );
 }
 
+function AddExpenseFAB({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className="absolute bottom-16 right-4 z-20 px-4 py-2.5 rounded-full bg-[#1CC29F] text-white text-xs font-bold shadow-lg hover:bg-[#17ab8b] transition flex items-center gap-1.5"
+    >
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+      <span>Add expense</span>
+    </button>
+  );
+}
+
 function BottomNav({
   active,
   onSelect,
@@ -1303,22 +1343,39 @@ function BottomNav({
 }) {
   const tabs: TabId[] = ["Friends", "Groups", "Activity", "Account"];
   return (
-    <div className="border-t border-gray-200 bg-white px-4 py-2.5 flex items-center justify-around text-xs mt-auto">
+    <div className="border-t border-gray-200 bg-white px-2 flex items-center justify-around text-[11px] mt-auto">
       {tabs.map((name) => {
         const isActive = name === active;
         return (
           <button
             key={name}
             onClick={() => onSelect(name)}
-            className={`flex flex-col items-center gap-0.5 font-bold transition ${
-              isActive ? "text-[#1CC29F]" : "text-gray-400 hover:text-gray-600"
+            className={`flex-1 py-2 flex flex-col items-center gap-1 font-bold border-t-2 transition ${
+              isActive
+                ? "text-[#1CC29F] border-[#1CC29F]"
+                : "text-gray-400 border-transparent hover:text-gray-600"
             }`}
           >
-            <div
-              className={`w-1.5 h-1.5 rounded-full mb-0.5 ${
-                isActive ? "bg-[#1CC29F]" : "bg-transparent"
-              }`}
-            />
+            {name === "Friends" && (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            )}
+            {name === "Groups" && (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            )}
+            {name === "Activity" && (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            )}
+            {name === "Account" && (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              </svg>
+            )}
             <span>{name}</span>
           </button>
         );
