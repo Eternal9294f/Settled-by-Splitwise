@@ -61,23 +61,23 @@ export default function DiscoveryEnginePage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] py-10 px-4 sm:px-8">
       <div className="max-w-5xl mx-auto space-y-8">
-        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-6">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#1CC29F]">
-              Splitwise Growth • Part 1 Deliverable
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
-              SettledBy AI Discovery Engine
-            </h1>
-            <p className="text-sm text-slate-600 mt-1">
-              Prompted LLM feedback classifier with survivorship &amp; complaint bias correction.
-            </p>
+        <header className="flex flex-col items-center text-center gap-2 border-b border-slate-200 pb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F3FF] border border-[#7C5DFA]/25">
+            <svg className="w-4 h-4 text-[#7C5DFA]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+            </svg>
+            <span className="text-sm font-bold text-slate-900">SettledBy</span>
+            <span className="text-xs font-semibold text-[#7C5DFA]">Discovery Engine</span>
           </div>
-          <div className="flex items-center gap-3 text-xs">
-            <div className="px-3 py-2 rounded-xl bg-white border border-slate-200 shadow-sm">
-              <span className="text-slate-500">Golden Set Agreement:</span>{" "}
-              <span className="font-bold text-[#1CC29F]">17/20 (85%)</span>
-            </div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            AI-Powered User Feedback Discovery
+          </h1>
+          <p className="text-sm text-slate-600 max-w-xl">
+            Analyzes 2,500+ public Splitwise reviews with a prompted LLM and cross-checks against primary survey data to isolate 7-day settlement blockers.
+          </p>
+          <div className="mt-2 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-xs">
+            <span className="text-slate-500">Golden Set Agreement:</span>{" "}
+            <span className="font-bold text-[#1CC29F]">17/20 (85%)</span>
           </div>
         </header>
 
