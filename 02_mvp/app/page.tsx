@@ -373,7 +373,7 @@ export default function SettledByApp() {
     <div className="min-h-screen bg-[#E2E8F0] flex flex-col items-center justify-center p-0 sm:py-6 sm:px-6 font-sans text-[#111827]">
       <div className="w-full max-w-[920px] flex flex-col lg:flex-row items-center justify-center gap-10">
         {/* Desktop Side Context Panel (hidden on mobile) */}
-        <aside className="hidden lg:flex flex-col max-w-[380px] space-y-6">
+        <aside className="hidden lg:flex flex-col items-center text-center max-w-[380px] space-y-6">
           <div className="flex flex-col items-center text-center bg-white px-5 py-3.5 rounded-2xl border border-[#7C5DFA]/30 shadow-sm w-fit mx-auto">
             <div className="flex items-center gap-2">
               <SparkleIcon className="w-5 h-5 text-[#7C5DFA]" />
@@ -397,7 +397,7 @@ export default function SettledByApp() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white border border-slate-300 shadow-sm space-y-3 text-sm text-slate-800">
+          <div className="p-5 rounded-2xl bg-white border border-slate-300 shadow-sm space-y-3 text-sm text-slate-800 text-left w-full">
             <p className="font-extrabold text-slate-900 uppercase tracking-wider text-xs">
               How to Test (3 Steps)
             </p>
@@ -424,7 +424,7 @@ export default function SettledByApp() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col items-center gap-3">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold w-fit shadow-sm">
               Zero auto-reminders • Zero rewards • Never contacts anyone
             </div>
