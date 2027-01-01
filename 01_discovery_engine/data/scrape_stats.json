@@ -1,7 +1,7 @@
 {
-  "totalRaw": 300,
-  "playStoreRaw": 300,
-  "noiseFilteredOut": 172,
-  "highSignalCount": 128,
-  "scrapedAt": "2027-01-01T14:39:03.894Z"
+  "totalRaw": 2500,
+  "playStoreRaw": 2500,
+  "noiseFilteredOut": 1417,
+  "highSignalCount": 1083,
+  "scrapedAt": "2027-01-01T14:55:15.215Z"
 }

@@ -49,7 +49,7 @@ async function main() {
     lang: "en",
     country: "in",
     sort: gplay.sort.NEWEST,
-    num: 300,
+    num: 2500,
   });
 
   const raw = (res.data || []).map((r, idx) => ({

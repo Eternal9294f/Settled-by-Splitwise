@@ -2,9 +2,9 @@
 
 ## 1. Sources and Volume Analyzed
 * **Primary Public Source:** Google Play Store (`com.Splitwise.SplitwiseMobile`, India, English)
-  * **Raw Reviews Scraped:** 300
-  * **Noise / Short Reviews Filtered Out:** 172 (fewer than 8 words or generic praise/ads complaints without settlement/group context)
-  * **High-Signal Corpus:** 128 reviews
+  * **Raw Reviews Scraped:** 2,500
+  * **Noise / Short Reviews Filtered Out:** 1,417 (fewer than 8 words or generic praise/ads complaints without settlement/group context)
+  * **High-Signal Corpus:** 1,083 reviews
 * **Primary Research Cross-Check (Bias Correction):**
   * Survey of group-expense users in India (last 3 months), capturing both fast-settlers (within 7 days) and slow-settlers (open >7 days) across Friends/Trip Crews (71%), Partner/Family (14%), and Roommates (7%).
   * **Why Cross-Checking Matters:** Public Play Store reviews over-represent 1-star paywall/bug complaints, while expenses that settle quietly via direct UPI (86% of surveyed users) leave no public trace. Cross-referencing public themes with survey behavior prevents over-indexing on paywall noise and isolates the true 7-day settlement blockers: **Math/Verification Friction (64% reviewed breakdown, 29% asked math questions)** and **Social Awkwardness (36% felt awkward raising money)**.

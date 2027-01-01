@@ -88,10 +88,10 @@ export default function DiscoveryEnginePage() {
               1. Discovery Funnel
             </p>
             <p className="text-2xl font-bold text-slate-900 mt-2">
-              300 → 128
+              2,500 → 1,083
             </p>
             <p className="text-xs text-slate-600 mt-1">
-              300 raw Play Store (India) reviews scraped; 172 noise/short reviews filtered out; 128 high-signal reviews analyzed.
+              2,500 raw Play Store (India) reviews scraped; 1,417 noise/short reviews filtered out; 1,083 high-signal reviews analyzed.
             </p>
           </div>
 
