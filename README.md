@@ -15,15 +15,29 @@
 
 ---
 
-## Deliverables Overview
+## Live Links & Deliverables
 
-| Deliverable | Folder / File | Purpose |
+| Deliverable | Link / Location | Purpose |
 | :--- | :--- | :--- |
-| **Settled by Splitwise (MVP)** | [`02_mvp/`](./02_mvp) | Splitwise-native 6-screen mobile prototype turning messy trip notes & off-app UPI payments into verified math and a copyable neutral brief |
-| **AI Discovery Engine** | [`01_discovery_engine/`](./01_discovery_engine) | Bias-mitigated Play Store review analyzer (`2,500 raw -> 1,083 high-signal`) with live LLM classifier, weight sliders, and Cohen's kappa |
-| **AI Evidence Log** | [`03_ai_evidence_log/`](./03_ai_evidence_log/AI_Evidence_Log_Settled_By_Splitwise.docx) | Sources, exclusion funnel, 20-item hand-labelled Golden Set (`17/20 = 85%`), and 3 documented AI corrections |
+| **Settled by Splitwise (Live MVP)** | `[Add Live MVP Vercel URL]` ([`02_mvp/`](./02_mvp)) | Splitwise-native 6-screen mobile prototype turning messy trip notes & off-app UPI payments into verified math and a copyable neutral brief |
+| **AI Discovery Engine (Live)** | `[Add Live Discovery Engine Vercel URL]` ([`01_discovery_engine/`](./01_discovery_engine)) | Bias-mitigated Play Store review analyzer (`2,500 raw -> 1,083 high-signal`) with live LLM classifier, weight sliders, and Cohen's kappa |
+| **AI Evidence Log (Google Doc)** | [View AI Evidence Log](https://docs.google.com/document/d/1avaezYj96RFGD-T5SuE5w3chL6zGswgXUKpnmXLivJo/edit?usp=drive_link) | Sources, exclusion funnel, 20-item hand-labelled Golden Set (`17/20 = 85%`), and 3 documented AI corrections |
 | **Pitch Deck** | [`04_pitch_deck/`](./04_pitch_deck) | 10-slide PDF presentation (`NL_Splitwise.pdf`) |
 | **Shared Docs & Screens** | [`shared/`](./shared) | PRD, User Flow, Screen Prompts, Data Model, and Stitch reference screens |
+
+---
+
+## Target Audience & Solution
+
+* **Target Segment:** **Friends & Trip Crews in India (`71%` of surveyed users)** who log multi-payer expenses on Splitwise and settle outside the app via Direct UPI (`86%`).
+* **The Solution (Settled by Splitwise):** A prompted LLM workflow (`llama-3.3-70b-versatile` / `gemini-2.5-flash`) that parses unstructured trip notes or WhatsApp snippets, **flags ambiguities instead of guessing**, computes exact itemized math + netted transfers, and generates a neutral, copyable summary—with zero automated reminders, zero rewards, and zero payment/UPI changes.
+
+---
+
+## Challenges Faced & Future Improvements
+
+* **Challenges:** Public Play Store reviews skewed heavily toward 1-star paywall complaints, while quiet UPI settlements left no trace—requiring explicit bias-weighting and primary survey cross-checks.
+* **Future Improvements:** Run a 2-week expense diary with 8–10 Indian trip/flatmate groups, add couple-linked combined settlement views, and A/B test 7-day settlement lift.
 
 ---
 
