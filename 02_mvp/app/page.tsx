@@ -152,6 +152,16 @@ export default function SettledByApp() {
   const [expAmount, setExpAmount] = useState("");
   const [expPaidBy, setExpPaidBy] = useState("You");
 
+  // Friends state & Add Friend modal
+  const [friendsList, setFriendsList] = useState([
+    { name: "Kabir", amount: "owes you ₹2,400", pos: true },
+    { name: "Rahul", amount: "owes you ₹1,650", pos: true },
+    { name: "Priya", amount: "you owe ₹800", pos: false },
+    { name: "Sam", amount: "settled up", pos: true },
+  ]);
+  const [showAddFriend, setShowAddFriend] = useState(false);
+  const [newFriendName, setNewFriendName] = useState("");
+
   // Interactive Friend & Group Pill Modals
   const [selectedFriend, setSelectedFriend] = useState<{
     name: string;
@@ -251,6 +261,19 @@ export default function SettledByApp() {
     setExpTitle("");
     setExpAmount("");
     setShowAddExpense(false);
+    setActiveTab("Groups");
+    setScreen("group_detail");
+  }
+
+  function handleAddFriend(e: React.FormEvent) {
+    e.preventDefault();
+    if (!newFriendName.trim()) return;
+    setFriendsList([
+      { name: newFriendName.trim(), amount: "settled up", pos: true },
+      ...friendsList,
+    ]);
+    setNewFriendName("");
+    setShowAddFriend(false);
   }
 
   async function handleGenerate() {
@@ -409,7 +432,12 @@ export default function SettledByApp() {
           <div className="flex-1 flex flex-col">
             <div className="px-5 pt-6 pb-3 flex items-center justify-between">
               <span className="text-lg font-bold text-gray-900">Friends</span>
-              <span className="text-[#1CC29F] font-bold text-sm">Add friends</span>
+              <button
+                onClick={() => setShowAddFriend(true)}
+                className="text-[#1CC29F] font-bold text-sm hover:opacity-80"
+              >
+                Add friends
+              </button>
             </div>
             <div className="px-5 pb-4 flex items-center justify-between">
               <p className="text-lg font-bold text-gray-900">
@@ -421,12 +449,7 @@ export default function SettledByApp() {
               </svg>
             </div>
             <div className="flex-1 divide-y divide-gray-100 px-5 overflow-y-auto pb-20">
-              {[
-                { name: "Kabir", amount: "owes you ₹2,400", pos: true },
-                { name: "Rahul", amount: "owes you ₹1,650", pos: true },
-                { name: "Priya", amount: "you owe ₹800", pos: false },
-                { name: "Sam", amount: "settled up", pos: true },
-              ].map((f) => (
+              {friendsList.map((f) => (
                 <button
                   key={f.name}
                   onClick={() => setSelectedFriend(f)}
@@ -454,7 +477,10 @@ export default function SettledByApp() {
                 </button>
               ))}
               <div className="pt-5 flex justify-center">
-                <button className="px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold">
+                <button
+                  onClick={() => setShowAddFriend(true)}
+                  className="px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50"
+                >
                   Add more friends
                 </button>
               </div>
@@ -1380,6 +1406,46 @@ export default function SettledByApp() {
                 Close
               </button>
             </div>
+          </div>
+        )}
+
+        {/* ADD FRIEND MODAL */}
+        {showAddFriend && (
+          <div className="absolute inset-0 bg-black/40 z-30 flex items-end sm:items-center justify-center p-4">
+            <form
+              onSubmit={handleAddFriend}
+              className="w-full bg-white rounded-2xl p-5 shadow-xl space-y-4"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="font-bold text-gray-900">Add a friend</h3>
+                <button
+                  type="button"
+                  onClick={() => setShowAddFriend(false)}
+                  className="text-gray-400 text-sm"
+                >
+                  ✕
+                </button>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-gray-600 mb-1">
+                  Friend&apos;s name
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newFriendName}
+                  onChange={(e) => setNewFriendName(e.target.value)}
+                  placeholder="e.g., Ananya"
+                  className="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full py-2.5 rounded-xl bg-[#1CC29F] text-white font-bold text-sm"
+              >
+                Add Friend
+              </button>
+            </form>
           </div>
         )}
 
