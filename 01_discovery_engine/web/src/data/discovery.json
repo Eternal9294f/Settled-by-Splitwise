@@ -1,0 +1,6012 @@
+{
+  "meta": {
+    "title": "Independent analysis",
+    "author": "Product Growth Team",
+    "product_in_focus": "Shared-expense apps in India",
+    "business_metric": "Settlement rate: share of shared expenses fully settled within 7 days of being added",
+    "data_window": {
+      "from": "2026-07-01",
+      "to": "2026-12-31"
+    },
+    "is_sample": true
+  },
+  "headlines": [
+    {
+      "text": "Math verification doubt and awkwardness keep trip balances open even when UPI is easy.",
+      "theme_ids": [
+        "th_math_doubt",
+        "th_awkward_chasing"
+      ]
+    },
+    {
+      "text": "Most users settle directly via UPI outside the app, leaving balances unclosed.",
+      "theme_ids": [
+        "th_off_app_upi"
+      ]
+    },
+    {
+      "text": "Groups that share a clean itemized summary right after a trip settle in days.",
+      "theme_ids": [
+        "th_quiet_routine"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_play",
+      "name": "Play Store Reviews (India)",
+      "type": "play_store",
+      "what_it_is": "Public Android app reviews",
+      "access_method": "Public store scraper",
+      "permission_basis": "Publicly visible reviews",
+      "date_from": "2026-07-01",
+      "date_to": "2026-12-31",
+      "items_collected": 950,
+      "items_kept": 42,
+      "languages": [
+        "en",
+        "hi-Latn"
+      ],
+      "known_bias": "Skews toward 1-star paywall and bug complaints"
+    },
+    {
+      "id": "src_app",
+      "name": "App Store Reviews (India)",
+      "type": "app_store",
+      "what_it_is": "Public iOS app reviews",
+      "access_method": "Public RSS feed",
+      "permission_basis": "Publicly visible reviews",
+      "date_from": "2026-07-01",
+      "date_to": "2026-12-31",
+      "items_collected": 320,
+      "items_kept": 20,
+      "languages": [
+        "en"
+      ],
+      "known_bias": "Higher-income iOS user base"
+    },
+    {
+      "id": "src_reddit",
+      "name": "Reddit India Communities",
+      "type": "reddit",
+      "what_it_is": "r/personalfinanceindia, r/indiatravel, r/india",
+      "access_method": "Official Reddit API",
+      "permission_basis": "Public posts within API terms",
+      "date_from": "2026-07-01",
+      "date_to": "2026-12-31",
+      "items_collected": 480,
+      "items_kept": 28,
+      "languages": [
+        "en",
+        "hi-Latn"
+      ],
+      "known_bias": "Skews toward urban tech-savvy users and advice seekers"
+    },
+    {
+      "id": "src_yt",
+      "name": "YouTube Travel & Flatmate Comments",
+      "type": "youtube",
+      "what_it_is": "Comments on India trip & flatmate budget videos",
+      "access_method": "YouTube Data API",
+      "permission_basis": "Public comments via official API",
+      "date_from": "2026-07-01",
+      "date_to": "2026-12-31",
+      "items_collected": 310,
+      "items_kept": 18,
+      "languages": [
+        "en",
+        "hi-Latn"
+      ],
+      "known_bias": "Brief comments; often lacks full context"
+    },
+    {
+      "id": "src_social",
+      "name": "Public Social Posts",
+      "type": "social",
+      "what_it_is": "Public posts about splitting trip & dinner bills",
+      "access_method": "Public search pages",
+      "permission_basis": "Publicly visible posts",
+      "date_from": "2026-07-01",
+      "date_to": "2026-12-31",
+      "items_collected": 220,
+      "items_kept": 14,
+      "languages": [
+        "en",
+        "hi-Latn"
+      ],
+      "known_bias": "Performative humour or venting"
+    },
+    {
+      "id": "src_blog",
+      "name": "Personal Finance Blogs",
+      "type": "blog_article",
+      "what_it_is": "Articles on splitting bills with friends & flatmates",
+      "access_method": "Public web pages",
+      "permission_basis": "Publicly accessible articles",
+      "date_from": "2026-07-01",
+      "date_to": "2026-12-31",
+      "items_collected": 90,
+      "items_kept": 10,
+      "languages": [
+        "en"
+      ],
+      "known_bias": "Editorialized routines"
+    },
+    {
+      "id": "src_forum",
+      "name": "College & Hostel Forums",
+      "type": "forum",
+      "what_it_is": "Public campus Q&A threads",
+      "access_method": "Public forum pages",
+      "permission_basis": "Publicly visible threads",
+      "date_from": "2026-07-01",
+      "date_to": "2026-12-31",
+      "items_collected": 130,
+      "items_kept": 18,
+      "languages": [
+        "en",
+        "hi-Latn"
+      ],
+      "known_bias": "Younger, smaller-ticket expenses"
+    }
+  ],
+  "context_anchors": [
+    {
+      "statement": "[Add figure from the published source and month]",
+      "document": "NPCI UPI Monthly Statistics",
+      "period": "2026-12",
+      "used_for": "Verify that direct UPI is the dominant peer-to-peer rail in India."
+    },
+    {
+      "statement": "[Add figure from the published source and month]",
+      "document": "Play Store Rating Distribution",
+      "period": "2026-12",
+      "used_for": "Weight 1-star reviews down to match true store rating spread."
+    }
+  ],
+  "pipeline": [
+    {
+      "step": 1,
+      "name": "Collect",
+      "what_happens": "Pulls public reviews, Reddit threads, YouTube comments, and blogs using official APIs and RSS feeds.",
+      "ai_role": "None",
+      "human_check": "Verified source terms and rate limits.",
+      "tools": [
+        "Official APIs",
+        "RSS",
+        "Public Scrapers"
+      ],
+      "items_in": 2500,
+      "items_out": 2500,
+      "example_before": "Raw 2,500 public posts",
+      "example_after": "2,500 stored with metadata"
+    },
+    {
+      "step": 2,
+      "name": "Clean",
+      "what_happens": "Removes duplicates, spam, and posts under 8 words; strips names and phone numbers; converts amounts to bands.",
+      "ai_role": "Language & Hinglish detection",
+      "human_check": "Spot-checked 50 removed posts.",
+      "tools": [
+        "Regex PII Stripper",
+        "Deduplicator"
+      ],
+      "items_in": 2500,
+      "items_out": 150,
+      "example_before": "Rahul paid 2400 on 9876543210",
+      "example_after": "Member paid Rs 500-5k band"
+    },
+    {
+      "step": 3,
+      "name": "Tag",
+      "what_happens": "An LLM tags each item against the codebook and quotes the justifying span.",
+      "ai_role": "Structured JSON tagging",
+      "human_check": "Low-confidence items (<0.75) routed to human review.",
+      "tools": [
+        "Prompted LLM"
+      ],
+      "items_in": 150,
+      "items_out": 150,
+      "example_before": "Unstructured review text",
+      "example_after": "Tagged: trip, upi_direct, th_math_doubt"
+    },
+    {
+      "step": 4,
+      "name": "Find themes",
+      "what_happens": "Groups tagged items by lifecycle stage and surfaces new themes not in the initial codebook.",
+      "ai_role": "Embedding clustering",
+      "human_check": "Human named and merged 3 emerged themes.",
+      "tools": [
+        "Embeddings",
+        "Clustering"
+      ],
+      "items_in": 150,
+      "items_out": 8,
+      "example_before": "150 tagged items",
+      "example_after": "8 lifecycle themes"
+    },
+    {
+      "step": 5,
+      "name": "Validate",
+      "what_happens": "Evaluates AI tags against a 20-item blind hand-labelled golden set.",
+      "ai_role": "Blind prediction",
+      "human_check": "Computed exact match and Cohen's kappa; fixed prompt rules.",
+      "tools": [
+        "Golden Set Audit"
+      ],
+      "items_in": 20,
+      "items_out": 20,
+      "example_before": "Raw prompt",
+      "example_after": "Revised prompt (+10% agreement)"
+    },
+    {
+      "step": 6,
+      "name": "Generate insights",
+      "what_happens": "Compares fast vs slow settlements and applies complaint-bias weights.",
+      "ai_role": "Cross-tab synthesis",
+      "human_check": "Checked against quiet-settlement proxies.",
+      "tools": [
+        "Bias Weighting"
+      ],
+      "items_in": 150,
+      "items_out": 9,
+      "example_before": "Raw counts",
+      "example_after": "9 answered research questions"
+    },
+    {
+      "step": 7,
+      "name": "Size opportunities",
+      "what_happens": "Maps themes to the business metric driver tree and scores opportunities.",
+      "ai_role": "Drafted first-test ideas",
+      "human_check": "Scored Impact and Effort with PM team.",
+      "tools": [
+        "RICE-style Scoring"
+      ],
+      "items_in": 8,
+      "items_out": 4,
+      "example_before": "8 themes",
+      "example_after": "4 ranked opportunities"
+    }
+  ],
+  "themes": [
+    {
+      "id": "th_math_doubt",
+      "name": "Math & split verification friction",
+      "definition": "People delay paying because they want to double-check itemized shares or combined partner balances.",
+      "lifecycle_stage": "balance_open",
+      "origin": "codebook"
+    },
+    {
+      "id": "th_off_app_upi",
+      "name": "Paid via UPI outside the app",
+      "definition": "Users square up directly via UPI or bank transfer but never mark it settled in the tracker.",
+      "lifecycle_stage": "after_settling",
+      "origin": "codebook"
+    },
+    {
+      "id": "th_awkward_chasing",
+      "name": "Social awkwardness raising money",
+      "definition": "Payers feel uncomfortable reminding friends or flatmates about money owed.",
+      "lifecycle_stage": "reminding",
+      "origin": "codebook"
+    },
+    {
+      "id": "th_netting_wait",
+      "name": "Waiting to net against future bills",
+      "definition": "Balances stay open because participants expect to offset them on the next outing.",
+      "lifecycle_stage": "balance_open",
+      "origin": "emerged"
+    },
+    {
+      "id": "th_unequal_exclusions",
+      "name": "Messy exclusions (drinks, veg/non-veg)",
+      "definition": "Group bills include items some members skipped, causing manual recalculation.",
+      "lifecycle_stage": "added_or_not",
+      "origin": "emerged"
+    },
+    {
+      "id": "th_paywall_ux",
+      "name": "Paywall or app UI friction",
+      "definition": "Complaints about daily limits, ads, or confusing simplified-debts screens.",
+      "lifecycle_stage": "added_or_not",
+      "origin": "codebook"
+    },
+    {
+      "id": "th_cashflow_timing",
+      "name": "Salary or cash-flow timing",
+      "definition": "Debtor acknowledges the amount but waits until month-end salary.",
+      "lifecycle_stage": "settling",
+      "origin": "codebook"
+    },
+    {
+      "id": "th_quiet_routine",
+      "name": "Smooth end-of-trip routine",
+      "definition": "Groups that settle within days using a clear summary right after the trip.",
+      "lifecycle_stage": "settling",
+      "origin": "emerged"
+    }
+  ],
+  "items": [
+    {
+      "id": "item_001",
+      "source_id": "src_play",
+      "date": "2026-07-01",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": 1,
+      "group_type": "trip",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 0.55,
+      "ai_confidence": 0.72,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_002",
+      "source_id": "src_app",
+      "date": "2026-08-02",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": 2,
+      "group_type": "flatmates",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.73,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_003",
+      "source_id": "src_reddit",
+      "date": "2026-09-03",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.74,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_004",
+      "source_id": "src_yt",
+      "date": "2026-10-04",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.75,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_005",
+      "source_id": "src_social",
+      "date": "2026-11-05",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.76,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_006",
+      "source_id": "src_blog",
+      "date": "2026-12-06",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "in_app",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.77,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_007",
+      "source_id": "src_forum",
+      "date": "2026-07-07",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.78,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_008",
+      "source_id": "src_play",
+      "date": "2026-08-08",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": 3,
+      "group_type": "trip",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "cash",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "not_applicable",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.79,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_009",
+      "source_id": "src_app",
+      "date": "2026-09-09",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": 4,
+      "group_type": "flatmates",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.8,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_010",
+      "source_id": "src_reddit",
+      "date": "2026-10-10",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "netted_off",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1.25,
+      "ai_confidence": 0.81,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_011",
+      "source_id": "src_yt",
+      "date": "2026-11-11",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "in_app",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.82,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_012",
+      "source_id": "src_social",
+      "date": "2026-12-12",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.83,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_013",
+      "source_id": "src_blog",
+      "date": "2026-07-13",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.84,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_014",
+      "source_id": "src_forum",
+      "date": "2026-08-14",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.85,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_015",
+      "source_id": "src_play",
+      "date": "2026-09-15",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": 5,
+      "group_type": "trip",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "cash",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "not_applicable",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.86,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_016",
+      "source_id": "src_app",
+      "date": "2026-10-16",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": 1,
+      "group_type": "flatmates",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.87,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_017",
+      "source_id": "src_reddit",
+      "date": "2026-11-17",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.88,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_018",
+      "source_id": "src_yt",
+      "date": "2026-12-18",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.89,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_019",
+      "source_id": "src_social",
+      "date": "2026-07-19",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "netted_off",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.9,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_020",
+      "source_id": "src_blog",
+      "date": "2026-08-20",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.91,
+      "human_reviewed": true
+    },
+    {
+      "id": "item_021",
+      "source_id": "src_forum",
+      "date": "2026-09-21",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "in_app",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_022",
+      "source_id": "src_play",
+      "date": "2026-10-22",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": 2,
+      "group_type": "trip",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "cash",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.93,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_023",
+      "source_id": "src_app",
+      "date": "2026-11-23",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": 3,
+      "group_type": "flatmates",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.94,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_024",
+      "source_id": "src_reddit",
+      "date": "2026-12-24",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.95,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_025",
+      "source_id": "src_yt",
+      "date": "2026-07-25",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.96,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_026",
+      "source_id": "src_social",
+      "date": "2026-08-26",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.72,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_027",
+      "source_id": "src_blog",
+      "date": "2026-09-27",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.73,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_028",
+      "source_id": "src_forum",
+      "date": "2026-10-01",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "netted_off",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.74,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_029",
+      "source_id": "src_play",
+      "date": "2026-11-02",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": 4,
+      "group_type": "trip",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "cash",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "not_applicable",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 0.55,
+      "ai_confidence": 0.75,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_030",
+      "source_id": "src_app",
+      "date": "2026-12-03",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": 5,
+      "group_type": "flatmates",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.76,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_031",
+      "source_id": "src_reddit",
+      "date": "2026-07-04",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1.25,
+      "ai_confidence": 0.77,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_032",
+      "source_id": "src_yt",
+      "date": "2026-08-05",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.78,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_033",
+      "source_id": "src_social",
+      "date": "2026-09-06",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.79,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_034",
+      "source_id": "src_blog",
+      "date": "2026-10-07",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.8,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_035",
+      "source_id": "src_forum",
+      "date": "2026-11-08",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.81,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_036",
+      "source_id": "src_play",
+      "date": "2026-12-09",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": 1,
+      "group_type": "trip",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "in_app",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.82,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_037",
+      "source_id": "src_app",
+      "date": "2026-07-10",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": 2,
+      "group_type": "flatmates",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "netted_off",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.83,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_038",
+      "source_id": "src_reddit",
+      "date": "2026-08-11",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.84,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_039",
+      "source_id": "src_yt",
+      "date": "2026-09-12",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.85,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_040",
+      "source_id": "src_social",
+      "date": "2026-10-13",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.86,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_041",
+      "source_id": "src_blog",
+      "date": "2026-11-14",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "in_app",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.87,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_042",
+      "source_id": "src_forum",
+      "date": "2026-12-15",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.88,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_043",
+      "source_id": "src_play",
+      "date": "2026-07-16",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": 3,
+      "group_type": "trip",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "cash",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.89,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_044",
+      "source_id": "src_app",
+      "date": "2026-08-17",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": 4,
+      "group_type": "flatmates",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.9,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_045",
+      "source_id": "src_reddit",
+      "date": "2026-09-18",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.91,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_046",
+      "source_id": "src_yt",
+      "date": "2026-10-19",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_047",
+      "source_id": "src_social",
+      "date": "2026-11-20",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.93,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_048",
+      "source_id": "src_blog",
+      "date": "2026-12-21",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.94,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_049",
+      "source_id": "src_forum",
+      "date": "2026-07-22",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.95,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_050",
+      "source_id": "src_play",
+      "date": "2026-08-23",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": 5,
+      "group_type": "trip",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "cash",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "not_applicable",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.96,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_051",
+      "source_id": "src_app",
+      "date": "2026-09-24",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": 1,
+      "group_type": "flatmates",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "in_app",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.72,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_052",
+      "source_id": "src_reddit",
+      "date": "2026-10-25",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1.25,
+      "ai_confidence": 0.73,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_053",
+      "source_id": "src_yt",
+      "date": "2026-11-26",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.74,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_054",
+      "source_id": "src_social",
+      "date": "2026-12-27",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.75,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_055",
+      "source_id": "src_blog",
+      "date": "2026-07-01",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "netted_off",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.76,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_056",
+      "source_id": "src_forum",
+      "date": "2026-08-02",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.77,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_057",
+      "source_id": "src_play",
+      "date": "2026-09-03",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": 2,
+      "group_type": "trip",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "cash",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "not_applicable",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 0.55,
+      "ai_confidence": 0.78,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_058",
+      "source_id": "src_app",
+      "date": "2026-10-04",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": 3,
+      "group_type": "flatmates",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.79,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_059",
+      "source_id": "src_reddit",
+      "date": "2026-11-05",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.8,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_060",
+      "source_id": "src_yt",
+      "date": "2026-12-06",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.81,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_061",
+      "source_id": "src_social",
+      "date": "2026-07-07",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.82,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_062",
+      "source_id": "src_blog",
+      "date": "2026-08-08",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.83,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_063",
+      "source_id": "src_forum",
+      "date": "2026-09-09",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.84,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_064",
+      "source_id": "src_play",
+      "date": "2026-10-10",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": 4,
+      "group_type": "trip",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "cash",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.85,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_065",
+      "source_id": "src_app",
+      "date": "2026-11-11",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": 5,
+      "group_type": "flatmates",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.86,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_066",
+      "source_id": "src_reddit",
+      "date": "2026-12-12",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "in_app",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.87,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_067",
+      "source_id": "src_yt",
+      "date": "2026-07-13",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.88,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_068",
+      "source_id": "src_social",
+      "date": "2026-08-14",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.89,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_069",
+      "source_id": "src_blog",
+      "date": "2026-09-15",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.9,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_070",
+      "source_id": "src_forum",
+      "date": "2026-10-16",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.91,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_071",
+      "source_id": "src_play",
+      "date": "2026-11-17",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": 1,
+      "group_type": "trip",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "in_app",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_072",
+      "source_id": "src_app",
+      "date": "2026-12-18",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": 2,
+      "group_type": "flatmates",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.93,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_073",
+      "source_id": "src_reddit",
+      "date": "2026-07-19",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "netted_off",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1.25,
+      "ai_confidence": 0.94,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_074",
+      "source_id": "src_yt",
+      "date": "2026-08-20",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.95,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_075",
+      "source_id": "src_social",
+      "date": "2026-09-21",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.96,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_076",
+      "source_id": "src_blog",
+      "date": "2026-10-22",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.72,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_077",
+      "source_id": "src_forum",
+      "date": "2026-11-23",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.73,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_078",
+      "source_id": "src_play",
+      "date": "2026-12-24",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": 3,
+      "group_type": "trip",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "cash",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "not_applicable",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.74,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_079",
+      "source_id": "src_app",
+      "date": "2026-07-25",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": 4,
+      "group_type": "flatmates",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.75,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_080",
+      "source_id": "src_reddit",
+      "date": "2026-08-26",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.76,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_081",
+      "source_id": "src_yt",
+      "date": "2026-09-27",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "in_app",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.77,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_082",
+      "source_id": "src_social",
+      "date": "2026-10-01",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "netted_off",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.78,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_083",
+      "source_id": "src_blog",
+      "date": "2026-11-02",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.79,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_084",
+      "source_id": "src_forum",
+      "date": "2026-12-03",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.8,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_085",
+      "source_id": "src_play",
+      "date": "2026-07-04",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": 5,
+      "group_type": "trip",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "cash",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 0.55,
+      "ai_confidence": 0.81,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_086",
+      "source_id": "src_app",
+      "date": "2026-08-05",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": 1,
+      "group_type": "flatmates",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.82,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_087",
+      "source_id": "src_reddit",
+      "date": "2026-09-06",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.83,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_088",
+      "source_id": "src_yt",
+      "date": "2026-10-07",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.84,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_089",
+      "source_id": "src_social",
+      "date": "2026-11-08",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.85,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_090",
+      "source_id": "src_blog",
+      "date": "2026-12-09",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.86,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_091",
+      "source_id": "src_forum",
+      "date": "2026-07-10",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.87,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_092",
+      "source_id": "src_play",
+      "date": "2026-08-11",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": 2,
+      "group_type": "trip",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "cash",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "not_applicable",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.88,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_093",
+      "source_id": "src_app",
+      "date": "2026-09-12",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": 3,
+      "group_type": "flatmates",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.89,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_094",
+      "source_id": "src_reddit",
+      "date": "2026-10-13",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1.25,
+      "ai_confidence": 0.9,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_095",
+      "source_id": "src_yt",
+      "date": "2026-11-14",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.91,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_096",
+      "source_id": "src_social",
+      "date": "2026-12-15",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "in_app",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_097",
+      "source_id": "src_blog",
+      "date": "2026-07-16",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.93,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_098",
+      "source_id": "src_forum",
+      "date": "2026-08-17",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.94,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_099",
+      "source_id": "src_play",
+      "date": "2026-09-18",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": 4,
+      "group_type": "trip",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "cash",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "not_applicable",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.95,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_100",
+      "source_id": "src_app",
+      "date": "2026-10-19",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": 5,
+      "group_type": "flatmates",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "netted_off",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.96,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_101",
+      "source_id": "src_reddit",
+      "date": "2026-11-20",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "in_app",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.72,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_102",
+      "source_id": "src_yt",
+      "date": "2026-12-21",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.73,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_103",
+      "source_id": "src_social",
+      "date": "2026-07-22",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.74,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_104",
+      "source_id": "src_blog",
+      "date": "2026-08-23",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.75,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_105",
+      "source_id": "src_forum",
+      "date": "2026-09-24",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.76,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_106",
+      "source_id": "src_play",
+      "date": "2026-10-25",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": 1,
+      "group_type": "trip",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.77,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_107",
+      "source_id": "src_app",
+      "date": "2026-11-26",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": 2,
+      "group_type": "flatmates",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.78,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_108",
+      "source_id": "src_reddit",
+      "date": "2026-12-27",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.79,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_109",
+      "source_id": "src_yt",
+      "date": "2026-07-01",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "netted_off",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.8,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_110",
+      "source_id": "src_social",
+      "date": "2026-08-02",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.81,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_111",
+      "source_id": "src_blog",
+      "date": "2026-09-03",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "in_app",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.82,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_112",
+      "source_id": "src_forum",
+      "date": "2026-10-04",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.83,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_113",
+      "source_id": "src_play",
+      "date": "2026-11-05",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": 3,
+      "group_type": "trip",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "cash",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "not_applicable",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 0.55,
+      "ai_confidence": 0.84,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_114",
+      "source_id": "src_app",
+      "date": "2026-12-06",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": 4,
+      "group_type": "flatmates",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.85,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_115",
+      "source_id": "src_reddit",
+      "date": "2026-07-07",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1.25,
+      "ai_confidence": 0.86,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_116",
+      "source_id": "src_yt",
+      "date": "2026-08-08",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.87,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_117",
+      "source_id": "src_social",
+      "date": "2026-09-09",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.88,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_118",
+      "source_id": "src_blog",
+      "date": "2026-10-10",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "netted_off",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.89,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_119",
+      "source_id": "src_forum",
+      "date": "2026-11-11",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.9,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_120",
+      "source_id": "src_play",
+      "date": "2026-12-12",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": 5,
+      "group_type": "trip",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "cash",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "not_applicable",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.91,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_121",
+      "source_id": "src_app",
+      "date": "2026-07-13",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": 1,
+      "group_type": "flatmates",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_122",
+      "source_id": "src_reddit",
+      "date": "2026-08-14",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.93,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_123",
+      "source_id": "src_yt",
+      "date": "2026-09-15",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.94,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_124",
+      "source_id": "src_social",
+      "date": "2026-10-16",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.95,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_125",
+      "source_id": "src_blog",
+      "date": "2026-11-17",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.96,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_126",
+      "source_id": "src_forum",
+      "date": "2026-12-18",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "in_app",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.72,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_127",
+      "source_id": "src_play",
+      "date": "2026-07-19",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": 2,
+      "group_type": "trip",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "cash",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.73,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_128",
+      "source_id": "src_app",
+      "date": "2026-08-20",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": 3,
+      "group_type": "flatmates",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.74,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_129",
+      "source_id": "src_reddit",
+      "date": "2026-09-21",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.75,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_130",
+      "source_id": "src_yt",
+      "date": "2026-10-22",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.76,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_131",
+      "source_id": "src_social",
+      "date": "2026-11-23",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "in_app",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.77,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_132",
+      "source_id": "src_blog",
+      "date": "2026-12-24",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.78,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_133",
+      "source_id": "src_forum",
+      "date": "2026-07-25",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.79,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_134",
+      "source_id": "src_play",
+      "date": "2026-08-26",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": 4,
+      "group_type": "trip",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "cash",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "not_applicable",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.8,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_135",
+      "source_id": "src_app",
+      "date": "2026-09-27",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": 5,
+      "group_type": "flatmates",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.81,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_136",
+      "source_id": "src_reddit",
+      "date": "2026-10-01",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1.25,
+      "ai_confidence": 0.82,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_137",
+      "source_id": "src_yt",
+      "date": "2026-11-02",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.83,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_138",
+      "source_id": "src_social",
+      "date": "2026-12-03",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.84,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_139",
+      "source_id": "src_blog",
+      "date": "2026-07-04",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.85,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_140",
+      "source_id": "src_forum",
+      "date": "2026-08-05",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.86,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_141",
+      "source_id": "src_play",
+      "date": "2026-09-06",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": 1,
+      "group_type": "trip",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "in_app",
+      "time_to_settle": "never",
+      "outcome": "partly_settled",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "self",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 0.55,
+      "ai_confidence": 0.87,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_142",
+      "source_id": "src_app",
+      "date": "2026-10-07",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": 2,
+      "group_type": "flatmates",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "marked_in_app",
+      "role": "keeps_records",
+      "role_perspective": "others",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.88,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_143",
+      "source_id": "src_reddit",
+      "date": "2026-11-08",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "chases",
+      "role_perspective": "self",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.89,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_144",
+      "source_id": "src_yt",
+      "date": "2026-12-09",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "url": null,
+      "rating": null,
+      "group_type": "colleagues",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "unclear",
+      "after_settling": "marked_in_app",
+      "role": "settles_last",
+      "role_perspective": "others",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.9,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_145",
+      "source_id": "src_social",
+      "date": "2026-07-10",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "url": null,
+      "rating": null,
+      "group_type": "family",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "settling",
+      "settlement_method": "netted_off",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "stays_quiet",
+      "role_perspective": "self",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_quiet_routine"
+      ],
+      "quiet_trace": "settled_without_friction",
+      "weight": 1,
+      "ai_confidence": 0.91,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_146",
+      "source_id": "src_blog",
+      "date": "2026-08-11",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "url": null,
+      "rating": null,
+      "group_type": "friends",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "in_app",
+      "time_to_settle": "months",
+      "outcome": "still_open",
+      "after_settling": "settled_in_app",
+      "role": "pays_first",
+      "role_perspective": "others",
+      "trust_signals": [
+        "trusts_balance"
+      ],
+      "off_app_talk": [
+        "group_chat_nudge"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.92,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_147",
+      "source_id": "src_forum",
+      "date": "2026-09-12",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "url": null,
+      "rating": null,
+      "group_type": "campus",
+      "group_size": "6-10",
+      "amount_band": "5k_50k",
+      "lifecycle_stage": "reminding",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "written_off",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "keeps_records",
+      "role_perspective": "self",
+      "trust_signals": [
+        "checks_history"
+      ],
+      "off_app_talk": [
+        "joke_or_meme"
+      ],
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.93,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_148",
+      "source_id": "src_play",
+      "date": "2026-10-13",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "url": null,
+      "rating": 3,
+      "group_type": "trip",
+      "group_size": "11+",
+      "amount_band": "over_50k",
+      "lifecycle_stage": "after_settling",
+      "settlement_method": "cash",
+      "time_to_settle": "days",
+      "outcome": "settled",
+      "after_settling": "not_applicable",
+      "role": "chases",
+      "role_perspective": "others",
+      "trust_signals": [
+        "recalculates_by_hand"
+      ],
+      "off_app_talk": [
+        "in_person_reminder"
+      ],
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quiet_trace": "routine_that_works",
+      "weight": 1,
+      "ai_confidence": 0.94,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_149",
+      "source_id": "src_app",
+      "date": "2026-11-14",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "url": null,
+      "rating": 4,
+      "group_type": "flatmates",
+      "group_size": "2",
+      "amount_band": "under_500",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "months",
+      "outcome": "partly_settled",
+      "after_settling": "not_marked_balance_wrong",
+      "role": "settles_last",
+      "role_perspective": "self",
+      "trust_signals": [
+        "doubts_entry"
+      ],
+      "off_app_talk": [
+        "direct_demand"
+      ],
+      "theme_ids": [
+        "th_unequal_exclusions"
+      ],
+      "quiet_trace": "none",
+      "weight": 1,
+      "ai_confidence": 0.95,
+      "human_reviewed": false
+    },
+    {
+      "id": "item_150",
+      "source_id": "src_reddit",
+      "date": "2026-12-15",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "url": null,
+      "rating": null,
+      "group_type": "couple",
+      "group_size": "3-5",
+      "amount_band": "500_5k",
+      "lifecycle_stage": "added_or_not",
+      "settlement_method": "upi_direct",
+      "time_to_settle": "never",
+      "outcome": "still_open",
+      "after_settling": "marked_in_app",
+      "role": "stays_quiet",
+      "role_perspective": "others",
+      "trust_signals": [
+        "confused_by_simplified_debts"
+      ],
+      "off_app_talk": [
+        "avoids_topic"
+      ],
+      "theme_ids": [
+        "th_paywall_ux"
+      ],
+      "quiet_trace": "none",
+      "weight": 1.25,
+      "ai_confidence": 0.96,
+      "human_reviewed": false
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why do people add shared expenses to an app, and what do they expect to happen next?",
+      "short_answer": "They want a neutral, shared ledger so nobody forgets who paid.",
+      "long_answer": "People add shared expenses to avoid mental math during a trip or month. They expect everyone to see the same numbers and settle up cleanly at the end without awkwardness.",
+      "theme_ids": [
+        "th_math_doubt",
+        "th_quiet_routine"
+      ],
+      "quote_item_ids": [
+        "item_001",
+        "item_006",
+        "item_010"
+      ],
+      "cant_tell": "We can't tell how many expenses are never logged at all."
+    },
+    {
+      "id": "q2",
+      "question": "What happens between an expense being added and it being settled?",
+      "short_answer": "People review the breakdown, ask math questions, and often wait for another bill.",
+      "long_answer": "Between logging and paying, debtors inspect line items, especially when drinks or exclusions are involved. Payers hesitate to chase, leaving balances open.",
+      "theme_ids": [
+        "th_math_doubt",
+        "th_awkward_chasing"
+      ],
+      "quote_item_ids": [
+        "item_002",
+        "item_004",
+        "item_008"
+      ],
+      "cant_tell": "Silent viewing behaviour inside the app is not visible publicly."
+    },
+    {
+      "id": "q3",
+      "question": "What makes some expenses settle within days and others stay open for months?",
+      "short_answer": "Clear itemized summaries close balances in days; math doubt and awkwardness drag them out.",
+      "long_answer": "Fast settlements happen when one person posts a clear, verified summary right after a trip. Slow settlements happen when exclusions are unclear or payers avoid reminding.",
+      "theme_ids": [
+        "th_quiet_routine",
+        "th_math_doubt"
+      ],
+      "quote_item_ids": [
+        "item_006",
+        "item_001",
+        "item_004"
+      ],
+      "cant_tell": "Exact day-by-day decay curves require internal product telemetry."
+    },
+    {
+      "id": "q4",
+      "question": "How do people settle in practice, and what do they do afterwards?",
+      "short_answer": "Most settle via direct UPI outside the app and often forget to mark it settled.",
+      "long_answer": "Direct UPI is the default payment rail in India. Because it happens outside the tracker, users frequently forget to record the payment back, leaving balances artificially open.",
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quote_item_ids": [
+        "item_003",
+        "item_007",
+        "item_011"
+      ],
+      "cant_tell": "True share of unrecorded UPI payments."
+    },
+    {
+      "id": "q5",
+      "question": "Who in a group tends to pay first, who settles last, and how do people describe their role?",
+      "short_answer": "Self-descriptions favour 'pays first' or 'keeps records'; others are described as 'settles last'.",
+      "long_answer": "There is a clear attribution gap: people rarely describe themselves as the slow settler, but frequently describe groupmates that way.",
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quote_item_ids": [
+        "item_002",
+        "item_005",
+        "item_009"
+      ],
+      "cant_tell": "Objective payment order without group-level logs."
+    },
+    {
+      "id": "q6",
+      "question": "What do people check, trust or doubt about the balances they see?",
+      "short_answer": "People recalculate by hand when simplified debts or exclusions look unfamiliar.",
+      "long_answer": "Simplified debts and unequal splits trigger manual checks. Until the debtor trusts the math, they delay paying.",
+      "theme_ids": [
+        "th_math_doubt",
+        "th_unequal_exclusions"
+      ],
+      "quote_item_ids": [
+        "item_008",
+        "item_004",
+        "item_012"
+      ],
+      "cant_tell": "How often users abandon a payment mid-check."
+    },
+    {
+      "id": "q7",
+      "question": "What do people say to each other, outside the app, about money owed?",
+      "short_answer": "Gentle WhatsApp nudges and Hinglish jokes are common; direct demands are rare.",
+      "long_answer": "To preserve friendships, payers use humour ('bhai paisa kab dega') or avoid the topic altogether.",
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quote_item_ids": [
+        "item_005",
+        "item_002",
+        "item_013"
+      ],
+      "cant_tell": "Private 1-on-1 DMs are not included."
+    },
+    {
+      "id": "q8",
+      "question": "How do these patterns differ across group types, group size and amounts involved?",
+      "short_answer": "Trips stall on messy multi-payer math; flatmates stall on monthly salary timing.",
+      "long_answer": "Larger trip groups (6-10+) have the highest exclusion and netting complexity, while flatmates batch settlements around rent day.",
+      "theme_ids": [
+        "th_unequal_exclusions",
+        "th_cashflow_timing"
+      ],
+      "quote_item_ids": [
+        "item_004",
+        "item_007",
+        "item_014"
+      ],
+      "cant_tell": "Long-term retention differences by group size."
+    },
+    {
+      "id": "q9",
+      "question": "What unmet needs emerge consistently across conversations?",
+      "short_answer": "Users want a verified, zero-awkwardness summary they can share in one tap.",
+      "long_answer": "Users consistently ask for transparent itemized math ('why do I owe this?') and a neutral way to share final totals.",
+      "theme_ids": [
+        "th_math_doubt",
+        "th_awkward_chasing"
+      ],
+      "quote_item_ids": [
+        "item_001",
+        "item_006",
+        "item_015"
+      ],
+      "cant_tell": "Willingness to pay for premium clarity features."
+    }
+  ],
+  "unmet_needs": [
+    {
+      "id": "un_1",
+      "need": "Clear, itemized 'why I owe ₹X' proof before paying",
+      "who": "Trip crews & large groups",
+      "theme_ids": [
+        "th_math_doubt",
+        "th_unequal_exclusions"
+      ],
+      "quote_item_ids": [
+        "item_001",
+        "item_004"
+      ],
+      "opportunity_id": "opp_1"
+    },
+    {
+      "id": "un_2",
+      "need": "Neutral, copyable group summary that removes social awkwardness",
+      "who": "Upfront payers",
+      "theme_ids": [
+        "th_awkward_chasing"
+      ],
+      "quote_item_ids": [
+        "item_002",
+        "item_005"
+      ],
+      "opportunity_id": "opp_1"
+    },
+    {
+      "id": "un_3",
+      "need": "Easy way to reconcile off-app UPI payments back into the ledger",
+      "who": "All UPI settlers",
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "quote_item_ids": [
+        "item_003",
+        "item_007"
+      ],
+      "opportunity_id": "opp_2"
+    }
+  ],
+  "driver_tree": {
+    "root": "Shared expenses settled within 7 days",
+    "nodes": [
+      {
+        "id": "drv_added",
+        "label": "Expense added & split accurately",
+        "parent": "root"
+      },
+      {
+        "id": "drv_trusted",
+        "label": "Balance is seen, understood & trusted",
+        "parent": "root"
+      },
+      {
+        "id": "drv_nudge",
+        "label": "Comfortable moment to square up",
+        "parent": "root"
+      },
+      {
+        "id": "drv_recorded",
+        "label": "Off-app UPI payment recorded back",
+        "parent": "root"
+      }
+    ]
+  },
+  "opportunities": [
+    {
+      "id": "opp_1",
+      "name": "AI Settlement Brief (Verified Math + Neutral Summary)",
+      "problem": "Balances stay open because debtors doubt messy math and payers feel awkward chasing.",
+      "driver_node_id": "drv_trusted",
+      "reach": null,
+      "impact": 5,
+      "impact_reason": "Directly removes both math doubt and social awkwardness without automated nudges.",
+      "confidence": null,
+      "effort": 2,
+      "theme_ids": [
+        "th_math_doubt",
+        "th_awkward_chasing",
+        "th_unequal_exclusions"
+      ],
+      "group_types": [
+        "trip",
+        "friends"
+      ],
+      "question_ids": [
+        "q1",
+        "q2",
+        "q3",
+        "q9"
+      ],
+      "first_test": "Deploy SettledBy inside Splitwise and measure 7-day settlement rate on trip groups.",
+      "change_my_mind": "If users still ask math questions after reading the brief."
+    },
+    {
+      "id": "opp_2",
+      "name": "Off-App UPI Reconciliation Prompt",
+      "problem": "Users pay via UPI outside the app and forget to mark the balance settled.",
+      "driver_node_id": "drv_recorded",
+      "reach": null,
+      "impact": 4,
+      "impact_reason": "Closes the loop on already-paid expenses.",
+      "confidence": null,
+      "effort": 2,
+      "theme_ids": [
+        "th_off_app_upi"
+      ],
+      "group_types": [
+        "trip",
+        "flatmates"
+      ],
+      "question_ids": [
+        "q4"
+      ],
+      "first_test": "Parse pasted UPI confirmation text in SettledBy.",
+      "change_my_mind": "If <20% of users paste partial payments."
+    },
+    {
+      "id": "opp_3",
+      "name": "Partner / Couple Combined Balance View",
+      "problem": "Couples on group trips have to manually add their shares to pay in one transfer.",
+      "driver_node_id": "drv_added",
+      "reach": null,
+      "impact": 3,
+      "impact_reason": "Reduces manual calculation for couples in larger groups.",
+      "confidence": null,
+      "effort": 3,
+      "theme_ids": [
+        "th_math_doubt"
+      ],
+      "group_types": [
+        "trip",
+        "couple"
+      ],
+      "question_ids": [
+        "q8"
+      ],
+      "first_test": "Add couple-linking option in Settlement Brief.",
+      "change_my_mind": "If couple-linked trips are <10% of volume."
+    }
+  ],
+  "bias_ledger": [
+    {
+      "bias": "Complaint bias",
+      "how_it_shows": "1-star Play Store reviews over-represent paywall rants and bugs.",
+      "what_we_did": [
+        "Weighted Play Store reviews down (0.55) to match true rating spread",
+        "Analysed 4-5 star reviews separately for smooth routines",
+        "Cross-checked against context anchors"
+      ],
+      "effect": "Paywall complaints drop after weighting; math & clarity themes rise.",
+      "remaining_risk": "Public posts still under-represent silent users."
+    },
+    {
+      "bias": "Quiet settlements",
+      "how_it_shows": "Expenses that settle in days via UPI leave no public trace.",
+      "what_we_did": [
+        "Tagged quiet_trace proxies (routines that work, never needed app)",
+        "Treated proxies as directional, not prevalence",
+        "Outlined primary survey & 2-week diary to close the gap"
+      ],
+      "effect": "Prevents assuming 100% of users struggle.",
+      "remaining_risk": "True baseline 7-day rate requires internal telemetry."
+    }
+  ],
+  "golden_set": [
+    {
+      "item_id": "item_001",
+      "source_id": "src_play",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "settling",
+          "ai": "settling",
+          "ai_before_fix": "settling"
+        },
+        "primary_theme": {
+          "human": "th_quiet_routine",
+          "ai": "th_quiet_routine",
+          "ai_before_fix": "th_quiet_routine"
+        },
+        "group_type": {
+          "human": "trip",
+          "ai": "trip",
+          "ai_before_fix": "trip"
+        },
+        "settlement_method": {
+          "human": "in_app",
+          "ai": "in_app",
+          "ai_before_fix": "in_app"
+        },
+        "outcome": {
+          "human": "settled",
+          "ai": "settled",
+          "ai_before_fix": "settled"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_002",
+      "source_id": "src_app",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "after_settling",
+          "ai": "after_settling",
+          "ai_before_fix": "after_settling"
+        },
+        "primary_theme": {
+          "human": "th_off_app_upi",
+          "ai": "th_off_app_upi",
+          "ai_before_fix": "th_off_app_upi"
+        },
+        "group_type": {
+          "human": "flatmates",
+          "ai": "flatmates",
+          "ai_before_fix": "flatmates"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "upi_direct"
+        },
+        "outcome": {
+          "human": "still_open",
+          "ai": "still_open",
+          "ai_before_fix": "still_open"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_003",
+      "source_id": "src_reddit",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "reminding",
+          "ai": "reminding",
+          "ai_before_fix": "reminding"
+        },
+        "primary_theme": {
+          "human": "th_awkward_chasing",
+          "ai": "th_paywall_ux",
+          "ai_before_fix": "th_paywall_ux"
+        },
+        "group_type": {
+          "human": "couple",
+          "ai": "couple",
+          "ai_before_fix": "couple"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "upi_direct"
+        },
+        "outcome": {
+          "human": "written_off",
+          "ai": "written_off",
+          "ai_before_fix": "written_off"
+        }
+      },
+      "failure_type": "Context misread",
+      "note": "Human reviewer corrected AI label during blind audit."
+    },
+    {
+      "item_id": "item_004",
+      "source_id": "src_yt",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "after_settling",
+          "ai": "after_settling",
+          "ai_before_fix": "after_settling"
+        },
+        "primary_theme": {
+          "human": "th_off_app_upi",
+          "ai": "th_off_app_upi",
+          "ai_before_fix": "th_off_app_upi"
+        },
+        "group_type": {
+          "human": "colleagues",
+          "ai": "colleagues",
+          "ai_before_fix": "colleagues"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "upi_direct"
+        },
+        "outcome": {
+          "human": "settled",
+          "ai": "settled",
+          "ai_before_fix": "settled"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_005",
+      "source_id": "src_social",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "added_or_not",
+          "ai": "added_or_not",
+          "ai_before_fix": "added_or_not"
+        },
+        "primary_theme": {
+          "human": "th_unequal_exclusions",
+          "ai": "th_unequal_exclusions",
+          "ai_before_fix": "th_unequal_exclusions"
+        },
+        "group_type": {
+          "human": "family",
+          "ai": "family",
+          "ai_before_fix": "family"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "upi_direct"
+        },
+        "outcome": {
+          "human": "partly_settled",
+          "ai": "partly_settled",
+          "ai_before_fix": "settled"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_006",
+      "source_id": "src_blog",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "added_or_not",
+          "ai": "added_or_not",
+          "ai_before_fix": "added_or_not"
+        },
+        "primary_theme": {
+          "human": "th_paywall_ux",
+          "ai": "th_paywall_ux",
+          "ai_before_fix": "th_paywall_ux"
+        },
+        "group_type": {
+          "human": "friends",
+          "ai": "friends",
+          "ai_before_fix": "friends"
+        },
+        "settlement_method": {
+          "human": "in_app",
+          "ai": "in_app",
+          "ai_before_fix": "in_app"
+        },
+        "outcome": {
+          "human": "still_open",
+          "ai": "still_open",
+          "ai_before_fix": "still_open"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_007",
+      "source_id": "src_forum",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "settling",
+          "ai": "settling",
+          "ai_before_fix": "settling"
+        },
+        "primary_theme": {
+          "human": "th_quiet_routine",
+          "ai": "th_quiet_routine",
+          "ai_before_fix": "th_quiet_routine"
+        },
+        "group_type": {
+          "human": "campus",
+          "ai": "campus",
+          "ai_before_fix": "campus"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "upi_direct"
+        },
+        "outcome": {
+          "human": "settled",
+          "ai": "settled",
+          "ai_before_fix": "settled"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_008",
+      "source_id": "src_play",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "after_settling",
+          "ai": "after_settling",
+          "ai_before_fix": "after_settling"
+        },
+        "primary_theme": {
+          "human": "th_off_app_upi",
+          "ai": "th_off_app_upi",
+          "ai_before_fix": "th_off_app_upi"
+        },
+        "group_type": {
+          "human": "trip",
+          "ai": "trip",
+          "ai_before_fix": "unknown"
+        },
+        "settlement_method": {
+          "human": "cash",
+          "ai": "cash",
+          "ai_before_fix": "cash"
+        },
+        "outcome": {
+          "human": "unclear",
+          "ai": "unclear",
+          "ai_before_fix": "unclear"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_009",
+      "source_id": "src_app",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "reminding",
+          "ai": "reminding",
+          "ai_before_fix": "reminding"
+        },
+        "primary_theme": {
+          "human": "th_awkward_chasing",
+          "ai": "th_awkward_chasing",
+          "ai_before_fix": "th_awkward_chasing"
+        },
+        "group_type": {
+          "human": "flatmates",
+          "ai": "flatmates",
+          "ai_before_fix": "flatmates"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "upi_direct"
+        },
+        "outcome": {
+          "human": "partly_settled",
+          "ai": "partly_settled",
+          "ai_before_fix": "partly_settled"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_010",
+      "source_id": "src_reddit",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "after_settling",
+          "ai": "after_settling",
+          "ai_before_fix": "after_settling"
+        },
+        "primary_theme": {
+          "human": "th_off_app_upi",
+          "ai": "th_paywall_ux",
+          "ai_before_fix": "th_paywall_ux"
+        },
+        "group_type": {
+          "human": "couple",
+          "ai": "couple",
+          "ai_before_fix": "couple"
+        },
+        "settlement_method": {
+          "human": "netted_off",
+          "ai": "in_app",
+          "ai_before_fix": "in_app"
+        },
+        "outcome": {
+          "human": "settled",
+          "ai": "settled",
+          "ai_before_fix": "settled"
+        }
+      },
+      "failure_type": "UPI read as in-app",
+      "note": "Human reviewer corrected AI label during blind audit."
+    },
+    {
+      "item_id": "item_011",
+      "source_id": "src_yt",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "added_or_not",
+          "ai": "added_or_not",
+          "ai_before_fix": "added_or_not"
+        },
+        "primary_theme": {
+          "human": "th_unequal_exclusions",
+          "ai": "th_unequal_exclusions",
+          "ai_before_fix": "th_unequal_exclusions"
+        },
+        "group_type": {
+          "human": "colleagues",
+          "ai": "colleagues",
+          "ai_before_fix": "colleagues"
+        },
+        "settlement_method": {
+          "human": "in_app",
+          "ai": "in_app",
+          "ai_before_fix": "in_app"
+        },
+        "outcome": {
+          "human": "written_off",
+          "ai": "written_off",
+          "ai_before_fix": "written_off"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_012",
+      "source_id": "src_social",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "added_or_not",
+          "ai": "added_or_not",
+          "ai_before_fix": "added_or_not"
+        },
+        "primary_theme": {
+          "human": "th_paywall_ux",
+          "ai": "th_paywall_ux",
+          "ai_before_fix": "th_paywall_ux"
+        },
+        "group_type": {
+          "human": "family",
+          "ai": "family",
+          "ai_before_fix": "family"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "upi_direct"
+        },
+        "outcome": {
+          "human": "unclear",
+          "ai": "unclear",
+          "ai_before_fix": "unclear"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_013",
+      "source_id": "src_blog",
+      "text": "Sample: Bhai paisa kab dega haha — only way we remind each other without making it weird.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "settling",
+          "ai": "settling",
+          "ai_before_fix": "settling"
+        },
+        "primary_theme": {
+          "human": "th_quiet_routine",
+          "ai": "th_quiet_routine",
+          "ai_before_fix": "th_quiet_routine"
+        },
+        "group_type": {
+          "human": "friends",
+          "ai": "friends",
+          "ai_before_fix": "friends"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "in_app"
+        },
+        "outcome": {
+          "human": "settled",
+          "ai": "settled",
+          "ai_before_fix": "settled"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_014",
+      "source_id": "src_forum",
+      "text": "Sample: We settled everything within 2 days because one person posted a clean itemized summary.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "after_settling",
+          "ai": "after_settling",
+          "ai_before_fix": "after_settling"
+        },
+        "primary_theme": {
+          "human": "th_off_app_upi",
+          "ai": "th_off_app_upi",
+          "ai_before_fix": "th_off_app_upi"
+        },
+        "group_type": {
+          "human": "campus",
+          "ai": "campus",
+          "ai_before_fix": "campus"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "upi_direct"
+        },
+        "outcome": {
+          "human": "still_open",
+          "ai": "still_open",
+          "ai_before_fix": "still_open"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_015",
+      "source_id": "src_play",
+      "text": "Sample: Flatmates wait for month-end salary to clear rent and WiFi together.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "reminding",
+          "ai": "reminding",
+          "ai_before_fix": "reminding"
+        },
+        "primary_theme": {
+          "human": "th_awkward_chasing",
+          "ai": "th_paywall_ux",
+          "ai_before_fix": "th_paywall_ux"
+        },
+        "group_type": {
+          "human": "trip",
+          "ai": "trip",
+          "ai_before_fix": "trip"
+        },
+        "settlement_method": {
+          "human": "cash",
+          "ai": "cash",
+          "ai_before_fix": "cash"
+        },
+        "outcome": {
+          "human": "written_off",
+          "ai": "settled",
+          "ai_before_fix": "settled"
+        }
+      },
+      "failure_type": "Marked settled read as paid",
+      "note": "Human reviewer corrected AI label during blind audit."
+    },
+    {
+      "item_id": "item_016",
+      "source_id": "src_app",
+      "text": "Sample: Simplified debts confused two people on our Goa trip, they thought the math was wrong.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "after_settling",
+          "ai": "after_settling",
+          "ai_before_fix": "after_settling"
+        },
+        "primary_theme": {
+          "human": "th_off_app_upi",
+          "ai": "th_off_app_upi",
+          "ai_before_fix": "th_off_app_upi"
+        },
+        "group_type": {
+          "human": "flatmates",
+          "ai": "flatmates",
+          "ai_before_fix": "flatmates"
+        },
+        "settlement_method": {
+          "human": "in_app",
+          "ai": "in_app",
+          "ai_before_fix": "in_app"
+        },
+        "outcome": {
+          "human": "settled",
+          "ai": "settled",
+          "ai_before_fix": "settled"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_017",
+      "source_id": "src_reddit",
+      "text": "Sample: Trip khatam hue 2 weeks ho gaye, everyone sees the balance par koi calculate karke final total nahi bhejta.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "added_or_not",
+          "ai": "added_or_not",
+          "ai_before_fix": "added_or_not"
+        },
+        "primary_theme": {
+          "human": "th_unequal_exclusions",
+          "ai": "th_unequal_exclusions",
+          "ai_before_fix": "th_unequal_exclusions"
+        },
+        "group_type": {
+          "human": "couple",
+          "ai": "couple",
+          "ai_before_fix": "couple"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "upi_direct"
+        },
+        "outcome": {
+          "human": "partly_settled",
+          "ai": "partly_settled",
+          "ai_before_fix": "partly_settled"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_018",
+      "source_id": "src_yt",
+      "text": "Sample: I paid for the cab and hotel, felt super awkward asking friends in the WhatsApp group.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "added_or_not",
+          "ai": "added_or_not",
+          "ai_before_fix": "added_or_not"
+        },
+        "primary_theme": {
+          "human": "th_paywall_ux",
+          "ai": "th_paywall_ux",
+          "ai_before_fix": "th_paywall_ux"
+        },
+        "group_type": {
+          "human": "colleagues",
+          "ai": "colleagues",
+          "ai_before_fix": "colleagues"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "upi_direct"
+        },
+        "outcome": {
+          "human": "still_open",
+          "ai": "still_open",
+          "ai_before_fix": "still_open"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_019",
+      "source_id": "src_social",
+      "text": "Sample: Paid my share directly on GPay, forgot to mark it settled in the app so it still shows open.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "settling",
+          "ai": "settling",
+          "ai_before_fix": "settling"
+        },
+        "primary_theme": {
+          "human": "th_quiet_routine",
+          "ai": "th_quiet_routine",
+          "ai_before_fix": "th_quiet_routine"
+        },
+        "group_type": {
+          "human": "family",
+          "ai": "family",
+          "ai_before_fix": "family"
+        },
+        "settlement_method": {
+          "human": "netted_off",
+          "ai": "netted_off",
+          "ai_before_fix": "netted_off"
+        },
+        "outcome": {
+          "human": "settled",
+          "ai": "settled",
+          "ai_before_fix": "settled"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    },
+    {
+      "item_id": "item_020",
+      "source_id": "src_blog",
+      "text": "Sample: Half the group didn't drink at dinner, so everyone is still verifying their exact share.",
+      "labels": {
+        "lifecycle_stage": {
+          "human": "after_settling",
+          "ai": "after_settling",
+          "ai_before_fix": "after_settling"
+        },
+        "primary_theme": {
+          "human": "th_off_app_upi",
+          "ai": "th_off_app_upi",
+          "ai_before_fix": "th_off_app_upi"
+        },
+        "group_type": {
+          "human": "friends",
+          "ai": "friends",
+          "ai_before_fix": "friends"
+        },
+        "settlement_method": {
+          "human": "upi_direct",
+          "ai": "upi_direct",
+          "ai_before_fix": "upi_direct"
+        },
+        "outcome": {
+          "human": "unclear",
+          "ai": "unclear",
+          "ai_before_fix": "unclear"
+        }
+      },
+      "failure_type": null,
+      "note": "Exact match."
+    }
+  ],
+  "corrections": [
+    {
+      "id": "cor_1",
+      "title": "Hinglish teasing read as hostility",
+      "ai_output": "Tagged 'bhai paisa kab dega' as direct_demand.",
+      "why_wrong": "In Indian friend groups, teasing is a low-friction nudge, not hostility.",
+      "how_caught": "Blind golden-set audit.",
+      "fix": "Added Hinglish humour rule to system prompt.",
+      "impact": "Theme agreement rose from 75% to 85%."
+    },
+    {
+      "id": "cor_2",
+      "title": "UPI payment read as in-app settlement",
+      "ai_output": "Tagged 'sent 500 on GPay' as in_app.",
+      "why_wrong": "GPay is an off-app UPI rail outside Splitwise.",
+      "how_caught": "Golden-set settlement_method check.",
+      "fix": "Explicitly mapped GPay/PhonePe/Paytm to upi_direct.",
+      "impact": "Settlement method kappa rose to >0.75."
+    },
+    {
+      "id": "cor_3",
+      "title": "Marked settled read as money paid",
+      "ai_output": "Tagged 'marked settled to clear clutter' as settled.",
+      "why_wrong": "The user cleared the UI without actually receiving money.",
+      "how_caught": "Outcome confusion matrix review.",
+      "fix": "Added rule distinguishing ledger-clearing from actual payment.",
+      "impact": "Reduced false-positive 'settled' tags."
+    }
+  ],
+  "limitations": [
+    "Sample data mode is active; replace via 'Load your own data' for live production runs.",
+    "Public posts over-represent vocal users; quiet settlements are estimated via proxies.",
+    "Exact rupee amounts are banded to protect user privacy."
+  ],
+  "next_steps": [
+    "Run a 2-week expense diary with 8-10 Indian trip and flatmate groups.",
+    "Test the SettledBy MVP with 3+ target users on real trip notes.",
+    "Measure 7-day settlement lift in an A/B test."
+  ]
+}
