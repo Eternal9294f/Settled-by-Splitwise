@@ -15,15 +15,13 @@
 
 ---
 
-## Live Links & Deliverables
+## Live Application Links
 
-| Deliverable | Link / Location | Purpose |
+| Deliverable | Live URL | Purpose |
 | :--- | :--- | :--- |
-| **Settled by Splitwise (Live MVP)** | `[Add Live MVP Vercel URL]` ([`02_mvp/`](./02_mvp)) | Splitwise-native 6-screen mobile prototype turning messy trip notes & off-app UPI payments into verified math and a copyable neutral brief |
-| **AI Discovery Engine (Live)** | `[Add Live Discovery Engine Vercel URL]` ([`01_discovery_engine/`](./01_discovery_engine)) | Bias-mitigated Play Store review analyzer (`2,500 raw -> 1,083 high-signal`) with live LLM classifier, weight sliders, and Cohen's kappa |
-| **AI Evidence Log (Google Doc)** | [View AI Evidence Log](https://docs.google.com/document/d/1avaezYj96RFGD-T5SuE5w3chL6zGswgXUKpnmXLivJo/edit?usp=drive_link) | Sources, exclusion funnel, 20-item hand-labelled Golden Set (`17/20 = 85%`), and 3 documented AI corrections |
-| **Pitch Deck** | [`04_pitch_deck/`](./04_pitch_deck) | 10-slide PDF presentation (`NL_Splitwise.pdf`) |
-| **Shared Docs & Screens** | [`shared/`](./shared) | PRD, User Flow, Screen Prompts, Data Model, and Stitch reference screens |
+| **Settled by Splitwise (MVP)** | `[Add Live MVP Vercel URL]` | Splitwise-native 6-screen mobile prototype turning messy trip notes & off-app UPI payments into verified math and a copyable neutral brief |
+| **AI Discovery Engine** | `[Add Live Discovery Engine Vercel URL]` | Bias-mitigated Play Store review analyzer (`2,500 raw -> 1,083 high-signal`) with live LLM classifier, weight sliders, and Cohen's kappa |
+| **AI Evidence Log** | [View AI Evidence Log](https://docs.google.com/document/d/1avaezYj96RFGD-T5SuE5w3chL6zGswgXUKpnmXLivJo/edit?usp=drive_link) | Sources, exclusion funnel, 20-item hand-labelled Golden Set (`17/20 = 85%`), and 3 documented AI corrections |
 
 ---
 
