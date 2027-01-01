@@ -206,6 +206,32 @@ export default function DiscoveryEnginePage() {
             </div>
           )}
         </section>
+
+        {/* Golden Set & 3 Documented Overrides */}
+        <section className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-slate-900">
+              AI Evidence &amp; Human Overrides (Golden Set: 17/20 = 85%)
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <p className="font-bold text-slate-900">1. play_5ed9c8ba</p>
+              <p className="text-slate-500 mt-1">AI: off_app_settlement_gap → <span className="text-[#7C5DFA] font-semibold">Human: math_verification_friction</span></p>
+              <p className="text-slate-600 mt-1.5">Couples had to manually calculate combined balances before settling.</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <p className="font-bold text-slate-900">2. play_bf711398</p>
+              <p className="text-slate-500 mt-1">AI: paywall_or_app_ux → <span className="text-[#7C5DFA] font-semibold">Human: math_verification_friction</span></p>
+              <p className="text-slate-600 mt-1.5">Missing member balance destroys trust in the numbers and stalls settlement.</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <p className="font-bold text-slate-900">3. play_9614a333</p>
+              <p className="text-slate-500 mt-1">AI: positive_or_other → <span className="text-[#7C5DFA] font-semibold">Human: off_app_settlement_gap</span></p>
+              <p className="text-slate-600 mt-1.5">5-star review explicitly highlighted off-the-record travel group sharing.</p>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

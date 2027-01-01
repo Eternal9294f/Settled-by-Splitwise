@@ -490,11 +490,11 @@ export default function SettledByApp() {
                 <div className="flex items-center gap-2">
                   <SparkleIcon className="w-4 h-4 text-[#7C5DFA]" />
                   <span className="text-sm font-bold text-gray-900">
-                    SettledBy AI Enabled
+                    SettledBy • AI Split Brief
                   </span>
                 </div>
                 <p className="text-xs text-gray-600 mt-1">
-                  Private settlement briefs • Never contacts group members automatically.
+                  Works strictly from your notes. Never moves money or contacts anyone.
                 </p>
               </div>
               <div className="divide-y divide-gray-100 border-t border-gray-100">
