@@ -60,6 +60,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const userPrompt = `Group: ${groupName || "Goa Trip"}
+Members: ${Array.isArray(members) ? members.join(", ") : "You, Rahul, Priya, Sam"}
+
+Messy User Input:
+"""
+${rawText}
+"""`;
+
     const groqKey = process.env.GROQ_API_KEY?.trim();
     if (groqKey) {
       const groqRes = await fetch(
@@ -109,14 +117,6 @@ export async function POST(req: NextRequest) {
         { status: 500 }
       );
     }
-
-    const userPrompt = `Group: ${groupName || "Goa Trip"}
-Members: ${Array.isArray(members) ? members.join(", ") : "You, Rahul, Priya, Sam"}
-
-Messy User Input:
-"""
-${rawText}
-"""`;
 
     // Try known current models, and if 404, auto-discover from /v1beta/models
     const candidateModels = [
