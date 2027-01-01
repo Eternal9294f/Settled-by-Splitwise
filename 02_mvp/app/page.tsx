@@ -1133,7 +1133,7 @@ export default function SettledByApp() {
           <div className="flex-1 flex flex-col overflow-y-auto">
             <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10">
               <button
-                onClick={() => setScreen("review_split")}
+                onClick={() => setScreen(llmData ? "review_split" : "input_sheet")}
                 className="text-gray-700 text-sm font-bold"
               >
                 ← Back
