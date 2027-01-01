@@ -42,6 +42,7 @@ export default function DiscoveryEnginePage() {
     rawDiscoveryData as unknown as DiscoveryData
   );
   const [tourIdx, setTourIdx] = useState<number | null>(null);
+  const [activeNav, setActiveNav] = useState<string>("hero");
   const [activeStep, setActiveStep] = useState<number>(1);
   const [sortBy, setSortBy] = useState<"items_kept" | "items_collected">("items_kept");
   const [openQuestion, setOpenQuestion] = useState<string | null>("q1");
@@ -241,31 +242,49 @@ export default function DiscoveryEnginePage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans text-[16px]">
-      {/* 3.0 Sample-data banner */}
-      {data.meta.is_sample && (
-        <div className="bg-amber-100 border-b border-amber-300 text-amber-950 text-xs font-semibold px-4 py-2 text-center">
-          Sample data. These are placeholder findings that show the layout, not real research results.
-        </div>
-      )}
-
-      {/* Sticky Top Nav */}
+      {/* Sticky Top Nav (HomeLog-style) */}
       <nav className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3">
-        <div className="max-w-[1100px] mx-auto flex flex-wrap items-center justify-between gap-2">
-          <span className="font-bold text-slate-900 text-sm">
-            {data.meta.title}
-          </span>
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600">
-            <a href="#hero" className="hover:text-teal-700">60s</a>
-            <a href="#pipeline" className="hover:text-teal-700">Engine</a>
-            <a href="#sources" className="hover:text-teal-700">Sources</a>
-            <a href="#questions" className="hover:text-teal-700">Q&amp;A</a>
-            <a href="#themes" className="hover:text-teal-700">Themes</a>
-            <a href="#opportunities" className="hover:text-teal-700">Opportunities</a>
-            <a href="#bias" className="hover:text-teal-700">Bias</a>
-            <a href="#evidence" className="hover:text-teal-700">Evidence Log</a>
+        <div className="max-w-[1100px] mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+              <svg className="w-4 h-4 text-[#7C5DFA]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+              </svg>
+            </div>
+            <div className="leading-tight">
+              <span className="font-bold text-slate-900 text-sm block">SettledBy</span>
+              <span className="text-[10px] font-bold tracking-wider uppercase text-[#7C5DFA]">
+                AI Discovery Engine
+              </span>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
+            {[
+              { id: "hero", label: "In 60s" },
+              { id: "pipeline", label: "Engine" },
+              { id: "sources", label: "Sources" },
+              { id: "questions", label: "Q&A" },
+              { id: "themes", label: "Themes" },
+              { id: "opportunities", label: "Opportunities" },
+              { id: "bias", label: "Bias" },
+              { id: "evidence", label: "Evidence Log" },
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => setActiveNav(item.id)}
+                className={`transition pb-0.5 border-b-2 ${
+                  activeNav === item.id
+                    ? "text-[#7C5DFA] border-[#7C5DFA]"
+                    : "text-slate-600 border-transparent hover:text-[#7C5DFA]"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
             <button
               onClick={() => setTourIdx(0)}
-              className="px-3 py-1 rounded-full bg-teal-700 text-white font-semibold"
+              className="px-4 py-1.5 rounded-full bg-[#7C5DFA] text-white font-semibold hover:bg-[#6D4AE8] transition"
             >
               Take the 2-minute tour
             </button>
