@@ -740,6 +740,7 @@ export default function DiscoveryEnginePage() {
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr>
+                  <th className="p-3">#</th>
                   <th className="p-3">Item</th>
                   <th className="p-3">Primary Theme (Human vs AI)</th>
                   <th className="p-3">Method (Human vs AI)</th>
@@ -752,8 +753,9 @@ export default function DiscoveryEnginePage() {
                     if (!disagreementsOnly) return true;
                     return Object.values(r.labels).some((l) => l.human !== l.ai);
                   })
-                  .map((r) => (
+                  .map((r, idx) => (
                     <tr key={r.item_id}>
+                      <td className="p-3 font-semibold text-slate-500">{idx + 1}</td>
                       <td className="p-3 font-mono">{r.item_id}</td>
                       <td className="p-3">
                         {r.labels.primary_theme.human} vs{" "}
