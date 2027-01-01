@@ -152,6 +152,16 @@ export default function SettledByApp() {
   const [expAmount, setExpAmount] = useState("");
   const [expPaidBy, setExpPaidBy] = useState("You");
 
+  // Interactive Friend & Group Pill Modals
+  const [selectedFriend, setSelectedFriend] = useState<{
+    name: string;
+    amount: string;
+    pos: boolean;
+  } | null>(null);
+  const [groupModal, setGroupModal] = useState<
+    "settle_up" | "balances" | "totals" | null
+  >(null);
+
   // Per-group SettledBy drafts & history
   const [draftsByGroup, setDraftsByGroup] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
@@ -358,7 +368,11 @@ export default function SettledByApp() {
                 { name: "Priya", amount: "you owe ₹800", pos: false },
                 { name: "Sam", amount: "settled up", pos: true },
               ].map((f) => (
-                <div key={f.name} className="py-4 flex items-center justify-between">
+                <button
+                  key={f.name}
+                  onClick={() => setSelectedFriend(f)}
+                  className="w-full py-4 flex items-center justify-between text-left hover:bg-gray-50 transition rounded-xl px-1"
+                >
                   <div className="flex items-center gap-3.5">
                     <div className="w-11 h-11 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-sm">
                       {f.name[0]}
@@ -378,7 +392,7 @@ export default function SettledByApp() {
                   >
                     {f.amount}
                   </span>
-                </div>
+                </button>
               ))}
               <div className="pt-5 flex justify-center">
                 <button className="px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold">
@@ -653,7 +667,10 @@ export default function SettledByApp() {
                 </p>
 
                 <div className="flex items-center gap-2 mt-4 overflow-x-auto pb-1">
-                  <button className="px-4 py-1.5 rounded-full bg-[#FF652F] text-white text-xs font-bold shrink-0">
+                  <button
+                    onClick={() => setGroupModal("settle_up")}
+                    className="px-4 py-1.5 rounded-full bg-[#FF652F] text-white text-xs font-bold shrink-0"
+                  >
                     Settle up
                   </button>
                   <button
@@ -674,10 +691,16 @@ export default function SettledByApp() {
                         : "SettledBy"}
                     </span>
                   </button>
-                  <button className="px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-semibold shrink-0">
+                  <button
+                    onClick={() => setGroupModal("balances")}
+                    className="px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-semibold shrink-0"
+                  >
                     Balances
                   </button>
-                  <button className="px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-semibold shrink-0">
+                  <button
+                    onClick={() => setGroupModal("totals")}
+                    className="px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-semibold shrink-0"
+                  >
                     Totals
                   </button>
                 </div>
@@ -1201,6 +1224,103 @@ export default function SettledByApp() {
                 Save Group
               </button>
             </form>
+          </div>
+        )}
+
+        {/* FRIEND DETAIL MODAL */}
+        {selectedFriend && (
+          <div className="absolute inset-0 bg-black/40 z-30 flex items-end sm:items-center justify-center p-4">
+            <div className="w-full bg-white rounded-2xl p-5 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#1CC29F]/15 text-[#1CC29F] font-bold flex items-center justify-center">
+                    {selectedFriend.name[0]}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-gray-900">{selectedFriend.name}</h3>
+                    <p className={`text-xs font-bold ${selectedFriend.pos ? "text-[#1CC29F]" : "text-[#FF652F]"}`}>
+                      {selectedFriend.amount}
+                    </p>
+                  </div>
+                </div>
+                <button onClick={() => setSelectedFriend(null)} className="text-gray-400 text-sm">✕</button>
+              </div>
+              <p className="text-xs text-gray-600 bg-gray-50 p-3 rounded-xl">
+                Most balances with {selectedFriend.name} are settled via Direct UPI outside Splitwise. Use SettledBy to generate a clear math breakdown.
+              </p>
+              <button
+                onClick={() => {
+                  setSelectedFriend(null);
+                  setActiveTab("Groups");
+                  setScreen("input_sheet");
+                }}
+                className="w-full py-2.5 rounded-xl bg-[#7C5DFA] text-white font-bold text-xs"
+              >
+                Open SettledBy Brief
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* GROUP PILL MODAL (SETTLE UP / BALANCES / TOTALS) */}
+        {groupModal && (
+          <div className="absolute inset-0 bg-black/40 z-30 flex items-end sm:items-center justify-center p-4">
+            <div className="w-full bg-white rounded-2xl p-5 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="font-bold text-gray-900">
+                  {groupModal === "settle_up"
+                    ? `Settle up • ${activeGroup.name}`
+                    : groupModal === "balances"
+                    ? `Balances • ${activeGroup.name}`
+                    : `Totals • ${activeGroup.name}`}
+                </h3>
+                <button onClick={() => setGroupModal(null)} className="text-gray-400 text-sm">✕</button>
+              </div>
+
+              {groupModal === "settle_up" && (
+                <div className="space-y-2.5 text-xs">
+                  <p className="text-gray-600">
+                    Record a cash/UPI payment or use SettledBy to verify the exact math first.
+                  </p>
+                  <div className="p-3 rounded-xl bg-gray-50 flex justify-between font-semibold">
+                    <span>{activeGroup.summaryText}</span>
+                  </div>
+                </div>
+              )}
+
+              {groupModal === "balances" && (
+                <div className="divide-y divide-gray-100 text-xs">
+                  {activeGroup.members.map((m) => (
+                    <div key={m} className="py-2.5 flex justify-between font-semibold">
+                      <span>{m}</span>
+                      <span className="text-gray-500">Active in {activeGroup.name}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {groupModal === "totals" && (
+                <div className="space-y-2 text-xs">
+                  <div className="flex justify-between py-2 border-b border-gray-100">
+                    <span className="text-gray-600">Total group spend</span>
+                    <span className="font-bold text-gray-900">
+                      ₹{activeGroup.expenses.reduce((s, e) => s + e.amount, 0).toLocaleString("en-IN")}
+                    </span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-gray-600">Expenses logged</span>
+                    <span className="font-bold text-gray-900">{activeGroup.expenses.length}</span>
+                  </div>
+                </div>
+              )}
+
+              <button
+                onClick={() => setGroupModal(null)}
+                className="w-full py-2.5 rounded-xl bg-gray-900 text-white font-bold text-xs"
+              >
+                Close
+              </button>
+            </div>
           </div>
         )}
 
