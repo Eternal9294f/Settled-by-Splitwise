@@ -252,8 +252,11 @@ export default function DiscoveryEnginePage() {
               </svg>
             </div>
             <div className="leading-tight">
-              <span className="font-bold text-slate-900 text-sm block">SettledBy • Splitwise</span>
-              <span className="text-[10px] font-bold tracking-wider uppercase text-[#7C5DFA]">
+              <span className="font-bold text-slate-900 text-sm block">Settled</span>
+              <span className="text-[11px] font-extrabold text-[#7C5DFA] block">
+                By Splitwise
+              </span>
+              <span className="text-[10px] font-semibold text-slate-500 block">
                 AI Discovery Engine
               </span>
             </div>

@@ -378,11 +378,14 @@ export default function SettledByApp() {
             <div className="flex items-center gap-2">
               <SparkleIcon className="w-5 h-5 text-[#7C5DFA]" />
               <span className="text-lg font-extrabold text-slate-900">
-                SettledBy
+                Settled
               </span>
             </div>
-            <span className="text-xs font-bold text-[#7C5DFA] mt-0.5">
-              AI Split Brief for Splitwise
+            <span className="text-xs font-extrabold text-[#7C5DFA] mt-0.5">
+              By Splitwise
+            </span>
+            <span className="text-[11px] font-semibold text-slate-600 mt-0.5">
+              AI Split Brief from Splitwise
             </span>
           </div>
 
