@@ -324,27 +324,78 @@ export default function SettledByApp() {
   }
 
   return (
-    <div className="min-h-screen bg-[#E2E8F0] flex flex-col items-center justify-center p-0 sm:py-6 sm:px-4 font-sans text-[#111827]">
-      {/* Minimalist Reset link on desktop */}
-      <div className="hidden sm:flex w-full max-w-[420px] justify-end mb-2 px-2">
-        <button
-          onClick={() => {
-            setGroups(INITIAL_GROUPS);
-            setActiveGroupId("goa-trip");
-            setActiveTab("Groups");
-            setScreen("groups_list");
-            setDraftsByGroup({});
-            setBriefHistory([]);
-            setError(null);
-          }}
-          className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition"
-        >
-          Reset Demo
-        </button>
-      </div>
+    <div className="min-h-screen bg-[#E2E8F0] flex flex-col items-center justify-center p-0 sm:py-6 sm:px-6 font-sans text-[#111827]">
+      <div className="w-full max-w-[920px] flex flex-col lg:flex-row items-center justify-center gap-10">
+        {/* Desktop Side Context Panel (hidden on mobile) */}
+        <aside className="hidden lg:flex flex-col max-w-[360px] space-y-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#7C5DFA]/30 shadow-sm w-fit">
+            <SparkleIcon className="w-4 h-4 text-[#7C5DFA]" />
+            <span className="text-xs font-bold text-gray-900">
+              SettledBy • AI Split Brief for Splitwise
+            </span>
+          </div>
 
-      {/* Realistic iPhone-Style Bezel Frame */}
-      <div className="w-full max-w-[420px] min-h-screen sm:min-h-[820px] sm:max-h-[840px] bg-white sm:rounded-[44px] sm:border-[8px] sm:border-slate-900 sm:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] flex flex-col overflow-hidden relative">
+          <div className="space-y-2">
+            <h2 className="text-2xl font-bold text-slate-900 leading-snug">
+              Close shared trip &amp; group bills within 7 days.
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              86% of Indian users settle via Direct UPI outside Splitwise, but
+              balances stay open &gt;7 days because 64% doubt messy math and 36%
+              feel awkward chasing friends.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-white/90 border border-slate-200 shadow-sm space-y-3 text-xs text-slate-700">
+            <p className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
+              How to Test (3 Steps)
+            </p>
+            <div className="space-y-2">
+              <p>
+                <span className="font-bold text-[#7C5DFA]">1.</span> Open any
+                group (or create a new one) and tap{" "}
+                <span className="font-semibold">SettledBy</span>.
+              </p>
+              <p>
+                <span className="font-bold text-[#7C5DFA]">2.</span> Paste messy
+                trip notes or tap{" "}
+                <span className="font-semibold">Load Sample Goa Trip</span>,
+                then tap <span className="font-semibold">Generate</span>.
+              </p>
+              <p>
+                <span className="font-bold text-[#7C5DFA]">3.</span> Resolve any
+                flagged ambiguities, verify the itemized math, and copy the
+                neutral summary.
+              </p>
+            </div>
+          </div>
+
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-semibold w-fit">
+            Zero auto-reminders • Zero rewards • Never contacts anyone
+          </div>
+        </aside>
+
+        <div className="flex flex-col items-center">
+          {/* Minimalist Reset link on desktop */}
+          <div className="hidden sm:flex w-full max-w-[420px] justify-end mb-2 px-2">
+            <button
+              onClick={() => {
+                setGroups(INITIAL_GROUPS);
+                setActiveGroupId("goa-trip");
+                setActiveTab("Groups");
+                setScreen("groups_list");
+                setDraftsByGroup({});
+                setBriefHistory([]);
+                setError(null);
+              }}
+              className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition"
+            >
+              Reset Demo
+            </button>
+          </div>
+
+          {/* Realistic iPhone-Style Bezel Frame */}
+          <div className="w-full max-w-[420px] min-h-screen sm:min-h-[820px] sm:max-h-[840px] bg-white sm:rounded-[44px] sm:border-[8px] sm:border-slate-900 sm:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] flex flex-col overflow-hidden relative">
         {/* TAB: FRIENDS */}
         {activeTab === "Friends" && (
           <div className="flex-1 flex flex-col">
@@ -1396,6 +1447,8 @@ export default function SettledByApp() {
             </form>
           </div>
         )}
+          </div>
+        </div>
       </div>
     </div>
   );
