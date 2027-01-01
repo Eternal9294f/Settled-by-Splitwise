@@ -328,7 +328,7 @@ export default function SettledByApp() {
       <div className="w-full max-w-[920px] flex flex-col lg:flex-row items-center justify-center gap-10">
         {/* Desktop Side Context Panel (hidden on mobile) */}
         <aside className="hidden lg:flex flex-col max-w-[380px] space-y-6">
-          <div className="flex flex-col items-center text-center bg-white px-5 py-3.5 rounded-2xl border border-[#7C5DFA]/30 shadow-sm w-fit">
+          <div className="flex flex-col items-center text-center bg-white px-5 py-3.5 rounded-2xl border border-[#7C5DFA]/30 shadow-sm w-fit mx-auto">
             <div className="flex items-center gap-2">
               <SparkleIcon className="w-5 h-5 text-[#7C5DFA]" />
               <span className="text-lg font-extrabold text-slate-900">
@@ -403,7 +403,7 @@ export default function SettledByApp() {
           </div>
 
           {/* Realistic iPhone-Style Bezel Frame */}
-          <div className="w-full max-w-[420px] min-h-screen sm:min-h-[820px] sm:max-h-[840px] bg-white sm:rounded-[44px] sm:border-[8px] sm:border-slate-900 sm:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] flex flex-col overflow-hidden relative">
+          <div className="w-full sm:w-[420px] shrink-0 min-h-screen sm:min-h-[820px] sm:max-h-[840px] bg-white sm:rounded-[44px] sm:border-[8px] sm:border-slate-900 sm:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] flex flex-col overflow-hidden relative">
         {/* TAB: FRIENDS */}
         {activeTab === "Friends" && (
           <div className="flex-1 flex flex-col">
